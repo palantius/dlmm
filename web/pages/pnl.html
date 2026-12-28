@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>PnL cards: your DLMM position on a card, read from the chain | Palantius</title>
+<meta name="description" content="Make a shareable PnL card for any Palantius DLMM position. Every number is read from Robinhood Chain: what went in, what came out and what the bins hold now, drawn on one of eight Palantius artworks.">
+<meta property="og:title" content="Palantius PnL cards: your DLMM position, read from the chain">
+<meta property="og:description" content="Pick a position, pick the art, share it. What went in, what came out and what your bins hold now, straight from Robinhood Chain.">
+<link rel="stylesheet" href="/css/pnl.css">
+</head>
+<body class="app">
+<!--@top:pnl-->
+<main class="app-main wrap pnl">
+  <header class="pnl-head">
+    <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i>PnL cards · read from the chain</p>
+    <h1>Your DLMM position, on a card</h1>
+    <p class="lead">Pick a position, pick the art, share it. Every number comes from Robinhood Chain: what went in, what came out and what your bins hold now.</p>
+  </header>
+
+  <section class="pnl-seen" id="pn-seen" hidden aria-live="polite"></section>
+
+  <div class="pnl-grid">
+    <section class="pnl-side" aria-label="Make a card">
+      <div class="panel pnl-step">
+        <h2><span class="pnl-n mono">1</span>Wallet</h2>
+        <div class="pnl-who">
+          <button class="btn btn-fire" id="pn-connect" type="button">Connect wallet</button>
+          <span class="pnl-or">or</span>
+          <form id="pn-form" class="pnl-form" autocomplete="off">
+            <label class="sr" for="pn-addr">Wallet address</label>
+            <input id="pn-addr" class="mono" placeholder="Paste any wallet, 0x..." spellcheck="false" autocapitalize="off">
+            <button class="btn" type="submit">Show</button>
+          </form>
+        </div>
+        <p class="pnl-note" id="pn-note">Reading a wallet needs no signature and sends nothing.</p>
+      </div>
+
+      <div class="panel pnl-step">
+        <h2><span class="pnl-n mono">2</span>Position</h2>
+        <div id="pn-list" class="pnl-list" aria-live="polite"><p class="pnl-empty">Connect or paste a wallet to see its Palantius positions.</p></div>
+      </div>
+
+      <div class="panel pnl-step">
+        <h2><span class="pnl-n mono">3</span>Art</h2>
+        <div id="pn-arts" class="pnl-arts" role="radiogroup" aria-label="Card art"></div>
+      </div>
+
+      <button class="btn btn-fire pnl-make" id="pn-make" type="button" disabled>Make my card</button>
+    </section>
+
+    <section class="pnl-main" aria-label="Your card">
+      <figure class="pnl-card" id="pn-card">
+        <img id="pn-img" src="/img/art/gate.webp" alt="" width="1600" height="900">
+        <figcaption id="pn-cap"><b>Your card shows here</b><span>Pick a position and an artwork, then make the card.</span></figcaption>
+      </figure>
+      <div class="pnl-share" id="pn-share" hidden>
+        <a class="btn btn-fire" id="pn-x" target="_blank" rel="noopener">Post on X</a>
+        <a class="btn" id="pn-dl" download>Download</a>
+        <button class="btn" id="pn-copy" type="button">Copy link</button>
+        <a class="btn pnl-forum" id="pn-forum" hidden>Share in the forum</a>
+      </div>
+      <p class="pnl-meta mono" id="pn-meta"></p>
+    </section>
+  </div>
+
+  <section class="prose pnl-how">
+    <h2>How the numbers are read</h2>
+    <ul>
+      <li><b>Put in</b>: every deposit into the pool made to the wallet, each valued at the pool price of its own moment.</li>
+      <li><b>Took out</b>: every removal of the wallet's shares, valued the same way.</li>
+      <li><b>Holds now</b>: what the wallet's shares hold in each bin today, at today's pool price.</li>
+      <li><b>PnL</b> is took out plus holds now, minus put in, in the pool's quote token (USDG or ETH). Swap fees stay in the bins, so they are already inside "took out" and "holds now".</li>
+      <li>Shares sent from one wallet to another are not followed, and gas is not counted.</li>
+    </ul>
+    <p class="pnl-fine">A card shows the past numbers of one position. It is not advice and says nothing about what comes next.</p>
+  </section>
+</main>
+<!--@foot-->
+<script type="module" src="/js/pnl.js"></script>
+</body>
+</html>

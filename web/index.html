@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palantius, the DLMM for Robinhood Chain</title>
+<meta name="description" content="A discretized liquidity engine on Robinhood Chain. Constant-sum price bins, flat execution inside the active bin, and fees priced off realized volatility.">
+<meta name="theme-color" content="#f3f0e6">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Palantius: price is an integer">
+<meta property="og:description" content="A discretized liquidity engine on Robinhood Chain: constant-sum bins, flat execution inside the active bin, fees priced off realized volatility.">
+<meta property="og:image" content="https://palantius.app/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/gfs-didot-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pal.css">
+<link rel="stylesheet" href="/css/tg.css">
+<link rel="stylesheet" href="/css/intro.css">
+<link rel="stylesheet" href="/css/hero.css">
+<link rel="stylesheet" href="/css/glint.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="landing">
+<div class="pillars" aria-hidden="true"><div class="pil pil-l"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div><div class="pil pil-r"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div></div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Palantius home"><img src="/brand/sun-96.webp" alt="" width="28" height="28"><span>Palantius</span></a>
+    <nav class="top-links" aria-label="Sections">
+      <a href="/app">Pools</a>
+      <a href="/terminal">Terminal</a>
+      <a href="/pnl">PnL cards</a>
+      <a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a>
+      <a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="top-right">
+      <a class="btn btn-fire btn-sm buy-btn" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy<span> $PALANTIUS</span></a>
+      <a class="tg-pill" data-tg aria-label="Trade with TG bot: Palantius on Telegram"><span class="tg-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.5-1.5ZM8.4 13.5l10.2-6.4c.5-.3.9-.1.5.2l-8.7 7.9-.3 3.6-1.7-5.3Z"/></svg></span><span class="tg-l"><span class="tg-w">Trade with </span>TG bot</span></a>
+      <a class="x-link gh-link" data-gh aria-label="Palantius on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a class="x-link" data-x aria-label="Palantius on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.1 14.47Z"/></svg></a>
+      <button class="btn btn-ghost wallet-btn" id="wallet-btn" type="button"><span class="wl">Connect wallet</span></button>
+      <a class="btn btn-fire btn-glow" href="/app">Open app</a>
+    </div>
+  </div>
+  <div class="top-progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main>
+  <!-- HERO: a scroll runway; the view stays pinned while you walk up to the gate and through it (css/hero.css, js/hero.js) -->
+  <section class="hero" id="hero">
+   <div class="hero-pin">
+    <div class="hv" aria-hidden="true"><div class="hv-in">
+      <div class="hv-img"><picture><source media="(max-aspect-ratio: 82/100)" srcset="/img/hero/gate-tall-760.webp 760w, /img/hero/gate-tall-1240.webp 1240w" sizes="116vw"><img src="/img/hero/gate-1600.webp" srcset="/img/hero/gate-1600.webp 1600w, /img/hero/gate-2880.webp 2880w" sizes="102vw" alt="" fetchpriority="high"></picture></div>
+      <div class="hv-beyond"><img src="/img/hero/beyond-1600.webp" srcset="/img/hero/beyond-900.webp 900w, /img/hero/beyond-1600.webp 1600w, /img/hero/beyond-2200.webp 2200w" sizes="122vw" alt="" loading="lazy"></div>
+    </div></div>
+    <div class="pillars hero-pil" aria-hidden="true"><div class="pil pil-l"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div><div class="pil pil-r"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div></div>
+    <div class="hero-copy">
+      <div class="ca ca-hero"><span class="ca-l">CA</span><code class="ca-a">0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92</code><button class="ca-c" type="button" data-ca="0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" aria-label="Copy the PALANTIUS contract address">Copy</button><a class="ca-b" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy</a></div>
+      <h1 class="hero-title" style="--n:1"><span class="ln">Price is</span> <span class="ln grad">an integer</span></h1>
+      <p class="hero-sub" style="--n:2">Each pool is a ladder of constant-sum bins priced at <span class="fx">(1 + s)<sup>id &minus; 2²³</sup></span>. Swaps clear flat inside the active bin, and a volatility accumulator reprices the fee as they cross.</p>
+      <div class="hero-cta" style="--n:3">
+        <a class="btn btn-fire btn-lg btn-glow" href="/app">Explore pools <span class="arr">&rarr;</span></a>
+        <a class="btn btn-ghost btn-lg" href="/create">Deploy a pool</a>
+      </div>
+    </div>
+    <div class="hero-step"><div class="hs-in">
+      <span class="hp-g"><span class="hp-t">Built for</span> <a class="chain-plate" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" aria-label="Robinhood Chain, opens its explorer"><span class="ep-well"><img src="/img/logos/robinhood-chain.svg" alt="" width="22" height="22"></span><span class="ep-name">Robinhood Chain</span></a></span>
+      <a class="stat" href="#markets"><b id="stat-a"><span class="v">40</span></b><span id="stat-a-l">stock tokens to pair</span></a>
+      <div class="stat"><b id="stat-b"><span class="v">42</span></b><span id="stat-b-l">tokens listed</span></div>
+      <p class="since"><i class="dot"></i><span id="since-label">Opening on Robinhood Chain</span></p>
+    </div></div>
+   </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow mono">The engine</p>
+        <h2 class="big"><span><span class="fx">x &middot; P + y = L</span>,</span> <span class="grad">one bin at a time</span></h2>
+        <p class="lede">Constant-sum inside a bin, geometric between bins.</p>
+      </header>
+
+      <!-- 1. zero slippage inside a bin: an example pool whose active bin is eaten by swaps (js/landing.js binsCard) -->
+      <div class="duo reveal">
+        <div class="duo-copy">
+          <h3>Flat execution in the active bin</h3>
+          <p>A bin trades its whole reserve at one price, P(id). A swap drains the active bin at that price, then steps the id by one. Price impact is the count of bins you cross.</p>
+          <a class="link-arrow violet" href="/app">Explore pools <span>&rarr;</span></a>
+        </div>
+        <div class="duo-card enamel-panel">
+          <div class="pool-card" id="bins-card">
+            <div class="pc-head"><span class="pc-pair" id="bc-pair"></span><div class="pc-t"><b id="bc-name">TSLA / USDG</b><small>Bin step 10 &middot; base fee 0.10%</small></div><span class="ex-tag">Example</span></div>
+            <div class="pc-price"><span>Active bin price</span><b id="bc-price">351.24</b></div>
+            <div class="bins" id="bc-bins" aria-hidden="true"></div>
+            <div class="pc-foot"><span class="lg y"><i></i>USDG</span><span class="lg x"><i></i>TSLA</span><span class="pc-swap" id="bc-swap">Buy 0.40 TSLA, slippage 0.00%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. shapes: Spot, Curve, Bid-Ask over the same range (js/landing.js shapesCard) -->
+      <div class="duo flip reveal" id="shapes">
+        <div class="duo-copy">
+          <h3><span>Liquidity as a</span> <span class="grad">distribution</span></h3>
+          <p>A deposit is a vector of weights over bin ids. Spot is uniform, Curve stacks mass at the active id, Bid-Ask moves it out to the tails.</p>
+          <a class="link-arrow pink" href="/app">Add liquidity <span>&rarr;</span></a>
+        </div>
+        <div class="duo-card glass-panel">
+          <div class="shape-card" id="shape-card" data-shape="spot">
+            <div class="sc-tabs" role="tablist" aria-label="Liquidity shapes">
+              <button type="button" role="tab" data-s="spot" aria-selected="true">Spot</button>
+              <button type="button" role="tab" data-s="curve" aria-selected="false">Curve</button>
+              <button type="button" role="tab" data-s="bidask" aria-selected="false">Bid-Ask</button>
+            </div>
+            <div class="bins tall" id="sc-bins" aria-hidden="true"></div>
+            <div class="sc-range"><span>Min <b id="sc-min">347.75</b></span><i></i><span>Max <b id="sc-max">354.77</b></span></div>
+            <p class="sc-note" id="sc-note">Uniform weights over the range. Same depth at every id.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. dynamic fees (js/landing.js feeCard) -->
+      <div class="duo reveal">
+        <div class="duo-copy">
+          <h3><span>Fees priced off</span> <span class="grad">realized volatility</span></h3>
+          <p>An accumulator counts the bins each swap crosses. The variable fee grows with its square, sits on top of the base fee, and decays when the flow goes quiet.</p>
+          <a class="link-arrow violet" href="/docs#fees">How fees work <span>&rarr;</span></a>
+        </div>
+        <div class="duo-card enamel-panel">
+          <div class="fee-card" id="fee-card">
+            <div class="fc-head"><span>Swap fee now</span><span class="ex-tag">Example</span></div>
+            <p class="fc-now"><b id="fc-fee">0.10%</b><small id="fc-state">Calm market</small></p>
+            <svg class="fc-chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7a4b" stop-opacity=".5"/><stop offset="1" stop-color="#1c7a4b" stop-opacity="0"/></linearGradient></defs>
+              <path id="fc-area" fill="url(#fcg)" d="M0 120 L320 120 Z"/>
+              <path id="fc-line" fill="none" stroke="#1c7a4b" stroke-width="2" d="M0 100 L320 100"/>
+              <line class="fc-base" x1="0" x2="320" y1="100" y2="100"/>
+            </svg>
+            <div class="fc-split"><span><i class="b"></i>Base <b>0.10%</b></span><span><i class="v"></i>Variable <b id="fc-var">0.00%</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETS: the Robinhood stock tokens, each with its own logo (js/tokens.js, js/landing.js markets) -->
+  <section class="markets" id="markets">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow mono">Markets</p>
+        <h2 class="big"><span>Tokenized equities,</span> <span class="grad">quantized</span></h2>
+        <p class="lede">Stock tokens against USDG, on ladders of 2 to 50 basis points.</p>
+      </header>
+    </div>
+    <div class="marquee reveal" id="mq" aria-label="Tokens on Robinhood Chain">
+      <div class="mq-row"><div class="mq-track" id="mq-a"></div></div>
+      <div class="mq-row rev"><div class="mq-track" id="mq-b"></div></div>
+      <div class="mq-row slow"><div class="mq-track" id="mq-c"></div></div>
+    </div>
+    <div class="wrap">
+      <div class="stock-grid reveal" id="stock-grid"></div>
+      <p class="fine center mk-note">Logos belong to their companies. The stock tokens are issued by Robinhood, not by Palantius.</p>
+    </div>
+  </section>
+
+  <!-- NUMBERS: live figures once pools exist; until then they say so, with a marked example to look at -->
+  <section class="numbers" id="numbers">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow mono">Since launch</p>
+        <h2 class="big"><span>Protocol state,</span> <span class="grad">read from the chain</span></h2>
+      </header>
+      <div class="ex-bar reveal">
+        <button class="ex-toggle" id="ex-toggle" type="button" aria-pressed="false">See an example: 12 pools</button>
+        <p class="ex-line" id="ex-line" hidden>Example figures for 12 pools. Live numbers return when you switch back.</p>
+      </div>
+      <div class="num-grid reveal" id="num-grid" data-view="live">
+        <div class="num glass"><span class="ex-badge">Example</span><p class="mono cap">Pools</p><p class="num-v" id="n-pools">0</p><p class="num-s" id="n-pools-s">Open when the contracts go live</p></div>
+        <div class="num glass"><span class="ex-badge">Example</span><p class="mono cap">Total value locked</p><p class="num-v" id="n-tvl">$0</p><p class="num-s">Across every bin</p></div>
+        <div class="num glass"><span class="ex-badge">Example</span><p class="mono cap">Volume, 24h</p><p class="num-v" id="n-vol">$0</p><p class="num-s">Swaps through Palantius</p></div>
+        <div class="num glass"><span class="ex-badge">Example</span><p class="mono cap">Fees to LPs, 24h</p><p class="num-v" id="n-fees">$0</p><p class="num-s">Base plus variable</p></div>
+      </div>
+      <div class="top-pools glass reveal" id="top-pools" data-view="live">
+        <span class="ex-badge">Example</span>
+        <div class="tp-head"><p class="mono cap">Top pools</p><a class="link-arrow violet" href="/app">All pools <span>&rarr;</span></a></div>
+        <div class="tp-list" id="tp-list"><p class="tp-empty">The first pools open when the Palantius contracts are live on Robinhood Chain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: a pinned stage that plays one scene per step (js/landing.js howSteps) -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow mono">How it works</p>
+        <h2 class="big"><span>Pair, step,</span> <span class="grad">distribution</span></h2>
+      </header>
+      <div class="how-grid">
+        <div class="how-stage">
+          <div class="stage glass-panel" id="stage" data-step="0">
+            <div class="scene s0">
+              <div class="sc-row"><span class="sc-lbl">Token X</span><span class="sc-tok" id="hs-x"></span></div>
+              <div class="sc-row"><span class="sc-lbl">Token Y</span><span class="sc-tok" id="hs-y"></span></div>
+              <div class="sc-steps" id="hs-steps"><span>1</span><span>2</span><span>5</span><span class="on">10</span><span>25</span><span>50</span><span>100</span></div>
+              <p class="sc-hint mono">bin step, in basis points</p>
+            </div>
+            <div class="scene s1">
+              <div class="bins tall" id="hs-bins" aria-hidden="true"></div>
+              <div class="sc-handles"><i class="h l"></i><i class="h r"></i></div>
+              <p class="sc-hint mono">Curve, 21 bins, one transaction</p>
+            </div>
+            <div class="scene s2">
+              <div class="earn">
+                <div class="earn-row"><span>Swaps through your range</span><b id="hs-swaps">0</b></div>
+                <div class="earn-row"><span>Fees earned</span><b id="hs-fees">$0.00</b></div>
+                <div class="earn-bar"><i id="hs-bar"></i></div>
+              </div>
+              <p class="sc-hint mono">example figures</p>
+            </div>
+          </div>
+        </div>
+        <div class="how-steps">
+          <article class="step" data-step="0">
+            <h3>Fix s, the bin step</h3>
+            <p>s is the ratio between neighbouring bins, 1 to 200 basis points: a tight ladder for pegged pairs, a wide one for fast movers. Pool creation is permissionless.</p>
+            <p class="step-stat"><b>1 to 200</b><span>basis points between neighbouring bins</span></p>
+          </article>
+          <article class="step" data-step="1">
+            <h3>Write the weights</h3>
+            <p>Choose Spot, Curve or Bid-Ask over a range of ids. One transaction mints every bin: the quote token below the active id, the base token above it.</p>
+            <p class="step-stat"><b>3 shapes</b><span>any range you like</span></p>
+          </article>
+          <article class="step" data-step="2">
+            <h3>Collect on every crossing</h3>
+            <p>A swap leaves its fee in the bins it fills, base plus variable, less the 5% protocol share. Burn your bin shares for tokens and fees at any block. Nothing is locked.</p>
+            <p class="step-stat"><b>Yours</b><span>withdraw at any time</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the Telegram bot (js/tg.js, css/tg.css) -->
+  <section class="tg-sec" id="telegram">
+    <div class="wrap tg-grid">
+      <div class="tg-copy reveal">
+        <p class="eyebrow mono"><i class="tick"></i>Palantius bot</p>
+        <h2 class="big-2"><span>The engine,</span> <span class="grad">over Telegram</span></h2>
+        <p class="lede-sm">Palantius in a chat: open a pool, add liquidity in your own shape, swap, and get a message when the price leaves your range.</p>
+        <ol class="tg-steps">
+          <li><b>Open the bot and get a wallet</b><span>/start gives you a wallet on Robinhood Chain. Send it ETH, or the tokens you want to pool.</span></li>
+          <li><b>Launch a pool</b><span>/create takes a token, its quote asset, a bin step and a starting price. The bot shows the opening bin's price before you confirm.</span></li>
+          <li><b>Add liquidity and swap, with a Confirm on every move</b><span>Spot, Curve or Bid-Ask, across as many bins as you choose. Every deposit, swap and removal shows its numbers first.</span></li>
+          <li><b>Range alerts, and withdraw any time</b><span>/alerts on sends a message when a position leaves its range. /withdraw sends ETH or tokens to an address you choose.</span></li>
+        </ol>
+        <div class="tg-cta">
+          <a class="tg-open" data-tg aria-label="Open in Telegram: the Palantius bot"><span class="tg-jewel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.5-1.5ZM8.4 13.5l10.2-6.4c.5-.3.9-.1.5.2l-8.7 7.9-.3 3.6-1.7-5.3Z"/></svg></span>Open in Telegram</a>
+          <span class="tg-handle mono" data-tg-handle></span>
+        </div>
+        <p class="tg-custody"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>The bot holds a wallet for you. You can export its key or withdraw any time, so keep in it only what you trade and pool with.</span></p>
+        <ul class="tg-facts">
+          <li>No bot fee</li>
+          <li>Up to 1 ETH per swap or deposit at first</li>
+          <li>Trading in private chats only</li>
+        </ul>
+      </div>
+      <div class="tg-stage reveal">
+        <div class="tg-phones" data-show="start">
+          <figure class="tgp is-on" data-screen="start" role="img" aria-label="The Palantius bot in Telegram: the start message, with the Palantius picture, your bot wallet and the menu buttons"></figure>
+          <figure class="tgp" data-screen="pool" role="img" aria-label="The Palantius bot in Telegram: the ETH / USDG pool card with its bins, a deposit review with Confirm, the finished deposit and a range alert"></figure>
+        </div>
+        <div class="tg-dots" role="group" aria-label="Bot screens">
+          <button class="tg-dot" type="button" data-to="start" aria-pressed="true" aria-label="Show the start message"></button>
+          <button class="tg-dot" type="button" data-to="pool" aria-pressed="false" aria-label="Show the pool card"></button>
+        </div>
+        <p class="tg-note">Bot screens with sample values</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFICATION: the bin math going through Aristotle (pages/verify.html, data/verify.json) -->
+  <section class="coin-sec verify-sec" id="verify">
+    <div class="wrap">
+      <a class="coin-band verify-band glass reveal" href="/verify">
+        <div>
+          <p class="eyebrow mono"><i class="tick"></i>Formal verification, in progress</p>
+          <h2 class="big-3">The bin math, <span class="grad">put to proof</span></h2>
+          <p class="lede-sm">Prices, fees and swap steps as a Rust reference, checked bit for bit against the Solidity on recorded vectors, with properties for Aristotle, Harmonic's formal verification AI, to prove. The fee and price math is proved.</p>
+        </div>
+        <span class="btn btn-ghost">See the properties <span class="arr">&rarr;</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="final">
+    <div class="final-bg" aria-hidden="true"><img src="/img/hero/beyond-1600.webp" srcset="/img/hero/beyond-900.webp 900w, /img/hero/beyond-1600.webp 1600w, /img/hero/beyond-2200.webp 2200w" sizes="100vw" alt="" width="1600" height="902" loading="lazy" decoding="async"></div>
+    <div class="final-veil" aria-hidden="true"></div>
+    <div class="wrap final-grid">
+      <div>
+        <p class="eyebrow mono">Palantius on Robinhood Chain</p>
+        <h2 class="final-title"><span>Put mass</span> <span class="grad">where price lives</span></h2>
+        <p class="final-sub">Deploy a ladder, write your weights, and let order flow walk through your ids.</p>
+        <div class="hero-cta">
+          <a class="btn btn-fire btn-lg btn-glow" href="/app">Open app <span class="arr">&rarr;</span></a>
+          <a class="btn btn-ghost btn-lg" href="/docs">Read the docs</a>
+        </div>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="ca ca-foot"><span class="ca-l">CA</span><code class="ca-a">0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92</code><button class="ca-c" type="button" data-ca="0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" aria-label="Copy the PALANTIUS contract address">Copy</button><a class="ca-b" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy</a></div>
+      <div class="foot-l"><img src="/brand/sun-96.webp" alt="" width="22" height="22"><b>Palantius</b><span class="mono">&copy; 2026 Palantius</span></div>
+      <div class="foot-r">
+        <a class="chain-plate sm" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" aria-label="Built for Robinhood Chain, opens its explorer"><span class="ep-well"><img src="/img/logos/robinhood-chain.svg" alt="" width="16" height="16"></span><span class="ep-name">Robinhood Chain</span></a>
+        <a href="/app">Pools</a><a href="/terminal">Terminal</a><a href="/dashboard">Dashboard</a><a href="/docs">Docs</a><a href="/verify">Verification</a><a href="/mcp">MCP</a><a href="/agentic">Agentic</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+        <a data-gh>GitHub</a><a data-x>X</a>
+      </div>
+    </footer>
+  </section>
+</main>
+<script type="module" src="/js/hero.js"></script>
+<script type="module" src="/js/glint.js"></script>
+<script type="module" src="/js/landing.js"></script>
+<script type="module" src="/js/tg.js"></script>
+</body>
+</html>

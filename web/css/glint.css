@@ -1,0 +1,26 @@
+/* light on stone and enamel. The landing's moving light is started by js/glint.js; the buttons need no script. */
+.btn-fire { position: relative; overflow: hidden; isolation: isolate; }
+.btn-fire::before { content: ''; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -60%; width: 46%; background: linear-gradient(90deg, rgba(232, 255, 240, 0), rgba(232, 255, 240, .62) 50%, rgba(232, 255, 240, 0)); transform: translateX(0) skewX(-20deg); opacity: 0; pointer-events: none; }
+@keyframes btn-gleam { 0% { opacity: 1; transform: translateX(0) skewX(-20deg); } 100% { opacity: 1; transform: translateX(460%) skewX(-20deg); } }
+@media (hover: hover) { .btn-fire:not(:disabled):hover::before { animation: btn-gleam .75s cubic-bezier(.3, .2, .3, 1); } }
+.btn-fire:focus-visible::before, .btn-fire.gleam::before { animation: btn-gleam .95s cubic-bezier(.3, .2, .3, 1); }
+
+/* the gate: the light falls only on its green enamel */
+.hv-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: url('/img/hero/gate-gleam.webp') 0 0 / 100% 100% no-repeat; mask: url('/img/hero/gate-gleam.webp') 0 0 / 100% 100% no-repeat; }
+.hv-shine i { position: absolute; top: -10%; bottom: -10%; left: -26%; width: 22%; background: linear-gradient(90deg, rgba(92, 255, 160, 0), rgba(92, 255, 160, .9) 34%, #fbffe0 50%, rgba(92, 255, 160, .9) 66%, rgba(92, 255, 160, 0)); transform: translateX(0) skewX(-20deg); }
+/* the same pass as a shaft of warm daylight over stone, hills and sky */
+.hv-shaft { position: absolute; top: -10%; bottom: -10%; left: -46%; width: 38%; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(255, 238, 176, 0), rgba(255, 240, 184, .5) 38%, rgba(255, 252, 226, .72) 50%, rgba(255, 240, 184, .5) 62%, rgba(255, 238, 176, 0)); transform: skewX(-20deg); }
+.hv-shine b { position: absolute; left: -210px; top: -210px; width: 420px; height: 420px; opacity: 0; transition: opacity .35s ease; background: radial-gradient(50% 50% at 50% 50%, #fbffe0, rgba(92, 255, 160, .92) 24%, rgba(92, 255, 160, .4) 56%, rgba(92, 255, 160, 0)); }
+.hv-shine b.on { opacity: 1; }
+@media (max-aspect-ratio: 82/100) { .hv-shine { -webkit-mask-image: url('/img/hero/gate-tall-gleam.webp'); mask-image: url('/img/hero/gate-tall-gleam.webp'); } }
+.glint { position: absolute; width: 0; height: 0; pointer-events: none; }
+.glint::before { content: ''; position: absolute; left: -64px; top: -64px; width: 128px; height: 128px; background: var(--glint) 0 0 / 100% 100% no-repeat; }
+.glint { opacity: 0; }
+
+/* gold dust in the air: slow, few, and only while its section is on screen */
+.motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.motes i { position: absolute; width: 16px; height: 16px; margin: -8px; opacity: 0; background: var(--mote) 0 0 / 100% 100% no-repeat; }
+.motes.on i { animation: mote var(--t) linear var(--w) infinite; }
+@keyframes mote { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(var(--s)); } 14% { opacity: 1; } 24% { opacity: .35; } 36% { opacity: 1; } 50% { opacity: .4; } 62% { opacity: 1; } 76% { opacity: .5; } 100% { opacity: 0; transform: translate3d(var(--x), -190px, 0) scale(var(--s)); } }
+.hv-far .hv-shine, .hv-far .hv-shaft, .hv-far .glint, .hv-far .motes { display: none; }
+@media (prefers-reduced-motion: reduce) { .btn-fire::before, .hv-shine, .hv-shaft, .glint, .motes { display: none; } }

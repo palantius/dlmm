@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Palantius DLMM PRO: a guide to the pool view | Palantius</title>
+<meta name="description" content="Every Palantius pool page is a three-column DLMM PRO view: the pool and its bins, the price chart with your range, and one panel to add, withdraw and swap. A guide to each part, step by step.">
+<meta property="og:title" content="Palantius DLMM PRO: a guide to the pool view">
+<meta property="og:description" content="The pool on the left, the price and your positions in the middle, Add, Withdraw and Swap on the right. See your bins before you sign.">
+</head>
+<body class="app">
+<!--@top:pro-->
+<main class="app-main wrap">
+  <div class="doc">
+    <nav class="doc-nav" aria-label="On this page">
+      <a href="#what">What PRO is</a><a href="#pool">The pool</a><a href="#chart">Price and positions</a><a href="#add">Add liquidity</a><a href="#withdraw">Withdraw</a><a href="#swap">Swap</a><a href="#add-steps">Add in five steps</a><a href="#withdraw-steps">Take some out</a><a href="#open">Open a pool</a>
+    </nav>
+    <article class="prose pro-guide">
+      <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i>Guide, live now</p>
+      <h1>Palantius DLMM PRO: a guide to the pool view</h1>
+      <p class="lead">Every Palantius pool page is a three-column view with a PRO badge in its header. The pool sits on the left, the price and your positions in the middle, and one panel on the right to add, withdraw and swap. This guide walks through each part, then adds liquidity and takes some out, step by step.</p>
+
+      <figure class="pro-fade">
+        <img src="/img/pro/header.webp" width="1520" height="319" fetchpriority="high" alt="The top of a Palantius pool page: the DLMM PRO badge, the ETH / USDG pair with its bin step and fee chips, the pool price, the price chart with its 24H, 7D and 30D buttons, and the Add, Withdraw and Swap tabs.">
+        <figcaption>DLMM PRO on the ETH / USDG pool.</figcaption>
+      </figure>
+
+      <h2 id="what">What PRO is</h2>
+      <p>DLMM PRO is the pool page itself. Pick a pool from the list and it opens in three columns, with the PRO badge next to DLMM at the top:</p>
+      <ul>
+        <li><b>Left, the pool:</b> the pair, its price, and how its liquidity sits across bins.</li>
+        <li><b>Center, the price:</b> a chart of the swap price, with your positions and history under it.</li>
+        <li><b>Right, the actions:</b> one panel with three tabs, Add, Withdraw and Swap.</li>
+      </ul>
+      <p>The pool, the chart and the add preview show before you connect anything. Your positions, your history and withdrawals need the wallet that holds them.</p>
+      <p class="callout">Every transaction is signed by your own wallet.</p>
+
+      <h2 id="pool">The left column: the pool</h2>
+      <p>The left column tells you which pool you are in and how it is set up.</p>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Pair and pair switcher</td><td>The two tokens, with the bin step and fee as chips. The switch button next to the name lists the pools on Palantius, so you can jump to another without going back to the pools page.</td></tr>
+          <tr><td>Pool price</td><td>Read from the active bin, the one bin that holds both tokens and sets the price.</td></tr>
+          <tr><td>Liquidity distribution</td><td>A bar for each bin around the price, so you see where the pool's liquidity sits.</td></tr>
+          <tr><td>Bin step</td><td>The price gap from one bin to the next. At bin step 10, each bin is 0.10% from its neighbor.</td></tr>
+          <tr><td>Base fee</td><td>The part of the swap fee set by the bin step.</td></tr>
+          <tr><td>Variable fee now</td><td>The part that rises when swaps cross many bins in a short time, and falls back as trading calms.</td></tr>
+          <tr><td>Protocol share</td><td>The share of each fee that goes to the protocol.</td></tr>
+          <tr><td>Active bin</td><td>The id of the bin that sets the price right now.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="chart">The center: price, positions and history</h2>
+      <figure>
+        <img src="/img/pro/chart.webp" width="1048" height="799" loading="lazy" decoding="async" alt="The DLMM PRO price chart for ETH / USDG over 7 days: the swap price as a stepped line, a shaded band for the new range between a dashed Max line and a dashed Min line, and the 24H, 7D and 30D buttons with an Add liquidity button.">
+        <figcaption>The swap price over 7D. The shaded band between the dashed Min and Max lines is the range set in the Add panel.</figcaption>
+      </figure>
+      <p>The chart plots the swap price over 24H, 7D or 30D. The range you are setting in the Add panel shows on it as a shaded band, so you can place it against recent swaps. Once you hold liquidity in the pool, your bins show on the chart too, dashed. The Add liquidity button above the chart takes you straight to the Add tab.</p>
+      <p>Under the chart, two tabs:</p>
+      <ul>
+        <li><b>Positions:</b> your liquidity in this pool, grouped into ranges, each marked in range or out of range.</li>
+        <li><b>History:</b> your deposits and withdrawals in this pool.</li>
+      </ul>
+
+      <h2 id="add">Add liquidity</h2>
+      <figure>
+        <div class="pro-pair">
+          <img src="/img/pro/add-panel.webp" width="744" height="1979" loading="lazy" decoding="async" alt="The Add tab with no wallet connected: ETH and USDG amount fields with 25%, 50% and Max buttons, auto-fill switched on, Spot selected, a dot grid of 21 bins around the pool price, the range slider, and min and max price fields 10 bins below and 10 bins above the pool price.">
+          <img src="/img/pro/add-above-price.webp" width="744" height="2069" loading="lazy" decoding="async" alt="The Add tab with the range set above the pool price: the USDG field is greyed out, auto-fill reads This range is above the pool price: ETH only, the dot grid shows ETH in every bin, and a note under min and max says the deposit holds ETH only.">
+        </div>
+        <figcaption>Left: 21 bins around the pool price take both tokens. Right: the same width set above the price takes ETH only.</figcaption>
+      </figure>
+
+      <h3>Amounts and auto-fill</h3>
+      <p>Each token has its own amount field, with 25%, 50% and Max buttons for a quick share of your wallet balance. With auto-fill on, you type one amount and the other follows the shape of the strategy you picked. Switch auto-fill off to enter any mix yourself.</p>
+
+      <h3>Spot, Curve and Bid-Ask</h3>
+      <figure>
+        <div class="pro-trio">
+          <img src="/img/pro/strategy-spot.webp" width="732" height="651" loading="lazy" decoding="async" alt="Spot selected: the dot grid has the same height in all 21 bins, USDG in the bins below the pool price and ETH in the bins above.">
+          <img src="/img/pro/strategy-curve.webp" width="732" height="651" loading="lazy" decoding="async" alt="Curve selected: the dot grid peaks at the pool price and tapers toward both ends of the range.">
+          <img src="/img/pro/strategy-bidask.webp" width="732" height="651" loading="lazy" decoding="async" alt="Bid-Ask selected: the dot grid is lowest at the pool price and tallest at both edges of the range.">
+        </div>
+        <figcaption>The same 21-bin range as Spot, Curve and Bid-Ask.</figcaption>
+      </figure>
+      <p>The strategy decides how your deposit spreads over the bins in your range:</p>
+      <ul>
+        <li><b>Spot</b> puts the same amount in every bin, an even spread from one edge of the range to the other.</li>
+        <li><b>Curve</b> puts most of it near the pool price, thinning out toward the edges.</li>
+        <li><b>Bid-Ask</b> puts most of it at the range edges, with the least near the pool price.</li>
+      </ul>
+      <p>Whichever you pick, bins below the pool price hold USDG, bins above it hold ETH, and the active bin holds both.</p>
+
+      <h3>See your bins before you sign</h3>
+      <p>Under the strategy, a dot grid draws your deposit bin by bin before you sign. Each column is a bin, its height is that bin's share, and the colors show which token goes where. Until you type an amount it shows the shape; type one and it shows your amounts. On a wide range, one column can stand for several bins, and the grid says how many.</p>
+
+      <h3>The range slider, min and max</h3>
+      <figure class="pro-narrow">
+        <img src="/img/pro/range-slider.webp" width="732" height="319" loading="lazy" decoding="async" alt="The two-handle range slider over bars of the pool's liquidity by bin, and under it the min price at -0.99%, 10 bins below, and the max price at +1.00%, 10 bins above.">
+        <figcaption>Drag a handle or type a price. Both fields show how far each edge is from the pool price.</figcaption>
+      </figure>
+      <p>The range starts at 21 bins: 10 below the pool price, the active bin, and 10 above. Drag either handle of the slider to move an edge. The bars behind it show the pool's liquidity by bin, so you can see where liquidity already sits. You can also type a min or max price and press Enter. Under each price, the panel shows its distance from the pool price in percent and in bins, for example -0.99%, 10 bins below.</p>
+
+      <h3>One-token deposits</h3>
+      <p>Set the whole range above the pool price and the deposit takes token X only, ETH on this pool. Set it below and it takes token Y only, USDG here. The panel greys out the other field, auto-fill names the one token the range takes, and a note under min and max spells it out. A range away from the price takes no part in swaps until the price reaches it, and the panel tells you so before you sign.</p>
+
+      <h2 id="withdraw">Withdraw</h2>
+      <p>Withdraw works on your own position, so it needs the wallet that holds it. You choose what comes out:</p>
+      <ul>
+        <li><b>A bin range.</b> The same two-handle slider, over your own bins in this pool.</li>
+        <li><b>Which bins.</b> Both tokens, X only or Y only (ETH only or USDG only on this pool), to take out just the bins that hold one token.</li>
+        <li><b>How much.</b> 25, 50, 75 or 100% of the selected bins.</li>
+      </ul>
+      <p>Before you sign, the panel shows what comes back in each token and the minimum you accept at your slippage. Slippage sits at the bottom of the panel: 0.1%, 0.5% or 1%.</p>
+
+      <h2 id="swap">Swap</h2>
+      <figure class="pro-narrow">
+        <img src="/img/pro/swap.webp" width="744" height="1190" loading="lazy" decoding="async" alt="The Swap tab: You pay in ETH with 25%, 50% and Max buttons, an arrow button to flip the direction, You receive in USDG, rows for rate, fee, price impact and minimum received, and the slippage setting.">
+        <figcaption>Swap, in the same panel as Add and Withdraw.</figcaption>
+      </figure>
+      <p>Swap sits in the same panel, one tab over. Enter what you pay, or use 25%, 50% or Max, flip the direction with the arrow button, and read the rate, fee, price impact and minimum received before you sign. There is no need to leave the pool page to trade.</p>
+
+      <h2 id="add-steps">How to add liquidity in five steps</h2>
+      <ol class="pro-steps">
+        <li><b>Open a pool.</b> Go to <a href="/app">palantius.app/app</a> and pick a pair. It opens in the PRO view.</li>
+        <li><b>Enter an amount.</b> Connect your wallet, stay on Add and type an amount, or tap 25%, 50% or Max. With auto-fill on, the other amount follows.</li>
+        <li><b>Pick a strategy.</b> Spot, Curve or Bid-Ask. The dot grid redraws with each one.</li>
+        <li><b>Set the range.</b> Drag the two handles or type a min and max price. Check the percent and bins from the pool price under each.</li>
+        <li><b>Sign.</b> Look over the dot grid, press Add liquidity and sign in your wallet. Your new range shows under Positions.</li>
+      </ol>
+
+      <h2 id="withdraw-steps">How to take some out</h2>
+      <ol class="pro-steps">
+        <li><b>Open Withdraw.</b> Open the pool with the wallet that holds your position and switch to the Withdraw tab.</li>
+        <li><b>Select bins.</b> Drag the handles over the bins you want to take from.</li>
+        <li><b>Pick the side.</b> Both, X only or Y only.</li>
+        <li><b>Pick the share.</b> 25, 50, 75 or 100%.</li>
+        <li><b>Sign.</b> Read what comes back and the minimum at your slippage, then press the withdraw button and sign in your wallet. What you leave stays in its bins.</li>
+      </ol>
+
+      <h2 id="open">Open a pool</h2>
+      <div class="pro-cta">
+        <p>DLMM PRO is live on every pool page. Pick a pair and see your bins before you sign.</p>
+        <a class="btn btn-fire" href="/app">Open palantius.app/app</a>
+      </div>
+    </article>
+  </div>
+</main>
+<!--@foot-->
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

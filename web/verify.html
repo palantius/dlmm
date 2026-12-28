@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- built from pages/verify.html by tools/build-pages.mjs: edit that file, not this one -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e6">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://palantius.app/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/pal.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/hero.css">
+<link rel="stylesheet" href="/css/glint.css">
+<link rel="stylesheet" href="/css/intro.css">
+<script src="/js/boot.js"></script>
+<title>Formal verification with Aristotle | Palantius</title>
+<meta name="description" content="Palantius's bin math, prices, fees and swap steps, as a Rust reference checked bit for bit against the Solidity on recorded vectors, with properties for Aristotle, Harmonic's formal verification AI, to prove. In progress.">
+<meta property="og:title" content="Palantius: formal verification with Aristotle">
+<meta property="og:description" content="A Rust reference of Palantius's DLMM math, matched to the Solidity on recorded vectors, with properties for Aristotle to prove. In progress.">
+</head>
+<body class="app">
+<div class="pillars" aria-hidden="true"><div class="pil pil-l"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div><div class="pil pil-r"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div></div>
+<header class="atop">
+  <div class="wrap atop-in">
+    <a class="brand" href="/" aria-label="Palantius home"><img src="/brand/sun-96.webp" alt="" width="26" height="26"><span>Palantius</span></a>
+    <nav class="anav" aria-label="App">
+      <a href="/app">Pools</a>
+      <a href="/terminal">Terminal</a>
+      <a href="/create">Create</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/pnl">PnL</a>
+      <a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a>
+      <a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a>
+      <div class="anav-more" data-more>
+        <button class="anav-mb" type="button" aria-expanded="false" aria-controls="anav-dd">More<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="anav-dd" id="anav-dd">
+          <a href="/dashboard"><b>Dashboard</b><span>The whole market at a glance</span></a>
+          <a href="/pro"><b>DLMM PRO guide</b><span>Every part of the pool view</span></a>
+          <a href="/docs"><b>Docs</b><span>How Palantius works</span></a>
+          <a href="/mcp"><b>MCP for agents</b><span>Read-only tools for AI agents</span></a>
+          <a href="/verify" aria-current="page"><b>Verification</b><span>The bin math, put to proof</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="aright">
+      <a class="btn btn-fire btn-sm buy-btn" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy<span> $PALANTIUS</span></a>
+      <a class="tg-pill" data-tg aria-label="Trade with TG bot: Palantius on Telegram"><span class="tg-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.5-1.5ZM8.4 13.5l10.2-6.4c.5-.3.9-.1.5.2l-8.7 7.9-.3 3.6-1.7-5.3Z"/></svg></span><span class="tg-l"><span class="tg-w">Trade with </span>TG bot</span></a>
+      <a class="x-link gh-link" data-gh aria-label="Palantius on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a class="x-link" data-x aria-label="Palantius on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.1 14.47Z"/></svg></a>
+      <button class="btn btn-fire btn-sm wallet-btn" id="wallet-btn" type="button"><span class="wl">Connect wallet</span></button>
+    </div>
+  </div>
+  <nav class="anav-m" aria-label="App"><a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a><a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a><a href="/app">Pools</a><a href="/terminal">Terminal</a><a href="/create">Create</a><a href="/portfolio">Portfolio</a><a href="/pnl">PnL cards</a><a href="/pro">PRO guide</a><a href="/docs">Docs</a><a href="/mcp">MCP</a><a href="/verify" aria-current="page">Verification</a></nav>
+</header>
+<main class="app-main wrap">
+  <article class="prose vfy">
+    <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i>In progress</p>
+    <h1>Formal verification with Aristotle</h1>
+    <p class="lead">The math behind every Palantius bin, price and fee is going through Aristotle, Harmonic's formal verification AI. The work is ongoing: the properties are written, the Rust reference is checked against the Solidity libraries on recorded vectors, and two proof runs are in: Aristotle proved all five fee properties and all seven price properties, 12 of 15.</p>
+
+    <p class="vfy-hm"><b>Aristotle integration with HarmonicMath: ongoing</b></p>
+
+    <div class="vfy-facts" role="list">
+      <div class="vfy-fact" role="listitem"><span>Properties</span><b>15</b></div>
+      <div class="vfy-fact" role="listitem"><span>Recorded vectors</span><b>8,454</b></div>
+      <div class="vfy-fact" role="listitem"><span>Proof runs</span><b>2</b></div>
+      <div class="vfy-fact" role="listitem"><span>Status updated</span><b>13 Dec 2026 UTC</b></div>
+    </div>
+
+    <h2 id="aristotle">What Aristotle is</h2>
+    <p>Aristotle is the formal verification AI built by Harmonic (<a href="https://x.com/HarmonicMath" target="_blank" rel="noopener">@HarmonicMath</a> on X). Given code and properties stated in plain English, it writes a machine-checked proof that each property holds for every input that meets its preconditions, or it returns a counterexample. Proofs are machine-checked in Lean under the assumptions each run states, so a result does not rest on trusting the model that found it. More at <a href="https://aristotle.harmonic.fun" target="_blank" rel="noopener">aristotle.harmonic.fun</a>.</p>
+    <p>Aristotle verifies Rust, C and Verilog. It does not read Solidity, which is why Palantius's math has a Rust reference (below).</p>
+
+    <h2 id="why">Why a DLMM's math is worth proving</h2>
+    <ul>
+      <li><b>One routine prices every bin.</b> Each bin's price is <code>(1 + binStep / 10,000) ^ (id - 2^23)</code>, computed by a single fixed-point <code>pow</code>, and the reverse direction by a <code>log2</code>. A mistake there is a mistake in every pool.</li>
+      <li><b>Fees and swap amounts are integer math.</b> Each division rounds up or down on purpose, so the pool, not the trader, keeps the dust. One rounding in the wrong direction, an off-by-one, or an overflow is a loss that repeats with every swap.</li>
+      <li><b>Tests sample; proofs cover.</b> A test checks the inputs someone thought of. A proof covers every input in the stated range: all 200 bin steps, every bin id in range, every amount that fits in 128 bits.</li>
+    </ul>
+
+    <h2 id="approach">The approach</h2>
+    <ol class="vfy-steps">
+      <li><b>Rust reference.</b> The pure math of the contracts, ported line by line with the same integer widths and rounding: the price helper, the 128.128 <code>pow</code> and <code>log2</code>, the full-precision multiply and divide, the fee helper and the bin amount math. It is the crate <code>verification/palantius-math</code> in the project repository.</li>
+      <li><b>Matched to the Solidity.</b> A Foundry script runs the real Solidity libraries over all bin steps 1 to 200 and edge ids, and records inputs and outputs as vectors. The Rust must reproduce every one bit for bit, reverts included: 8,454 recorded vectors, all matched.</li>
+      <li><b>Proofs.</b> Aristotle is asked to prove the properties below on the Rust reference. The results and assumptions of each run are on this page.</li>
+    </ol>
+
+    <h2 id="properties">Properties</h2>
+    <p>Each property names the exact function it covers. Full statements, preconditions and assumptions are in <code>verification/PROPERTIES.md</code> in the project repository.</p>
+    <div class="vfy-table">
+      <table>
+        <thead><tr><th scope="col">Id</th><th scope="col">Area</th><th scope="col">Property</th><th scope="col">Function</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="vid mono">P1</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Base is exact</b><span>For every bin step s (u16), get_base(s) = 2^128 + floor(s * 2^128 / 10000), and for s in 1..=200 it lies strictly between 2^128 and 2^129.</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>base</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P2</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Exponent is exact</b><span>For every id (u24), get_exponent(id) = id - 2^23. Never panics.</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>exponent</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P3</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Price defined on the valid range</b><span>For s in 1..=200 and |id - 2^23| &lt;= floor(800000 / s), get_price_from_id(id, s) returns Ok(p) with p &gt; 0. For any id and s it returns Ok or PowUnderflow and never panics.</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>price_<wbr>from_<wbr>id</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P4</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Price rises with the bin id</b><span>For s in 1..=200 and ids id, id+1 with |id - 2^23| &lt;= floor(780000 / s): price(id+1, s) &gt; price(id, s).</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>price_<wbr>from_<wbr>id</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P5</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Center bin is price 1</b><span>For every bin step s, get_price_from_id(2^23, s) = 2^128 (1.0 in 128.128).</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>price_<wbr>from_<wbr>id</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P6</td><td class="var" data-l="Area">Price</td><td class="vst"><b>Price to id round trip</b><span>For s in 1..=200 and |id - 2^23| &lt;= floor(780000 / s): get_id_from_price(get_price_from_id(id, s), s) = id exactly.</span></td><td class="vfn mono" data-l="Function">price::<wbr>get_<wbr>id_<wbr>from_<wbr>price</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P7</td><td class="var" data-l="Area">Math</td><td class="vst"><b>log2 and pow fail only as documented</b><span>log2(x) fails with LogUnderflow if and only if x = 0. pow(x, y) returns Ok or PowUnderflow, and always PowUnderflow when |y| &gt;= 2^20. Neither panics.</span></td><td class="vfn mono" data-l="Function">u128x128::<wbr>log2, u128x128::<wbr>pow</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P8</td><td class="var" data-l="Area">Math</td><td class="vst"><b>Full-precision division is exact</b><span>mul_div_round_down(x, y, d) = floor(x*y/d). It fails if and only if d = 0 or the result does not fit in 256 bits. The round-up variants add 1 exactly when the remainder is non-zero. The shift variants follow the same rules with 2^offset.</span></td><td class="vfn mono" data-l="Function">u256x256::<wbr>mul_<wbr>div_<wbr>*, mul_<wbr>shift_<wbr>*, shift_<wbr>div_<wbr>*</td><td class="vss"><span class="vpill plan">Planned</span></td></tr>
+          <tr><td class="vid mono">P9</td><td class="var" data-l="Area">Fees</td><td class="vst"><b>Fee cap enforced</b><span>Each function fails with FeeTooLarge iff total_fee &gt; MAX_FEE = 10^17 (10%), and otherwise never panics or truncates.</span></td><td class="vfn mono" data-l="Function">fee::<wbr>get_<wbr>fee_<wbr>amount_<wbr>from, get_<wbr>fee_<wbr>amount, get_<wbr>composition_<wbr>fee</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P10</td><td class="var" data-l="Area">Fees</td><td class="vst"><b>Fee never exceeds 10% (rounded up)</b><span>For total_fee &lt;= MAX_FEE: get_fee_amount_from(a, f) = ceil(a * f / 10^18) &lt;= ceil(a / 10) &lt;= a.</span></td><td class="vfn mono" data-l="Function">fee::<wbr>get_<wbr>fee_<wbr>amount_<wbr>from</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P11</td><td class="var" data-l="Area">Fees</td><td class="vst"><b>Fee on top is exact</b><span>For total_fee &lt;= MAX_FEE: get_fee_amount(a, f) = ceil(a * f / (10^18 - f)) and fits in u128.</span></td><td class="vfn mono" data-l="Function">fee::<wbr>get_<wbr>fee_<wbr>amount</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P12</td><td class="var" data-l="Area">Fees</td><td class="vst"><b>Composition fee bound</b><span>For total_fee &lt;= MAX_FEE: get_composition_fee(a, f) = floor(a * f * (f + 10^18) / 10^36) &lt;= floor(11 * a / 100).</span></td><td class="vfn mono" data-l="Function">fee::<wbr>get_<wbr>composition_<wbr>fee</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P13</td><td class="var" data-l="Area">Fees</td><td class="vst"><b>Protocol fee below the fee</b><span>Fails with ProtocolShareTooLarge iff share &gt; 2500; otherwise get_protocol_fee_amount(fee, share) = floor(fee * share / 10000) &lt;= fee / 4 &lt;= fee.</span></td><td class="vfn mono" data-l="Function">fee::<wbr>get_<wbr>protocol_<wbr>fee_<wbr>amount</td><td class="vss"><span class="vpill ok">Proved</span></td></tr>
+          <tr><td class="vid mono">P14</td><td class="var" data-l="Area">Bins</td><td class="vst"><b>Swap step stays inside the bin</b><span>For s in 1..=200, active id in the P3 range and total fee &lt;= MAX_FEE, on success: amount out &lt;= bin reserve out, fee &lt;= amount in &lt;= amount left, and only the input token is charged. Never panics.</span></td><td class="vfn mono" data-l="Function">bin::<wbr>get_<wbr>amounts</td><td class="vss"><span class="vpill plan">Planned</span></td></tr>
+          <tr><td class="vid mono">P15</td><td class="var" data-l="Area">Bins</td><td class="vst"><b>Liquidity and withdrawals are bounded</b><span>get_liquidity(x, y, p) = p*x + y*2^128, or LiquidityOverflow when that exceeds 2^256 - 1. get_amount_out_of_bin never returns more than the bin reserves when burn &lt;= supply.</span></td><td class="vfn mono" data-l="Function">bin::<wbr>get_<wbr>liquidity, bin::<wbr>get_<wbr>amount_<wbr>out_<wbr>of_<wbr>bin</td><td class="vss"><span class="vpill plan">Planned</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="runs">Runs</h2>
+    <ul class="vfy-runs"><li><span class="mono">Run 1</span> <span class="dim">13 Dec 2026 UTC</span> Fees, P9 to P13: all five proved by Aristotle for every u128 input, exactly as stated, on the Rust reference (release build, overflow checks on). The rows saying every call returns are proved too, under one stated assumption: stack memory never runs out.</li><li><span class="mono">Run 2</span> <span class="dim">13 Dec 2026 UTC</span> Prices, P1 to P7: all seven proved by Aristotle, exactly as stated, no counterexamples, with the dependencies verified from source. The rows saying every call returns are proved under the same stack-memory assumption.</li></ul>
+
+    <h2 id="scope">Scope, in plain words</h2>
+    <div class="callout">
+      <p>Proofs cover the Rust reference implementation, which matches the Solidity libraries on the recorded vectors. They are not a proof of the deployed contracts: the vectors show agreement on the inputs recorded, not on every input, and the contracts' storage, tokens, hooks and the EVM itself are outside the proofs.</p>
+      <p>This is work in progress. Run 1 (fees, P9 to P13) and run 2 (prices, P1 to P7) ended on 13 Dec 2026 UTC with every property proved; P8, P14 and P15 stay planned for run 3 until a run reports on them, and statuses here change only from a run's published result. Proofs cover the Rust reference, not the deployed contracts; the Rust matches the Solidity on the recorded vectors.</p>
+    </div>
+
+    <h2 id="mcp">For agents</h2>
+    <p>Agents can read this status, every pool and swap quotes through Palantius's read-only MCP server, tool <code>get_verification</code>: <a href="/mcp">palantius.app/mcp</a>.</p>
+
+    <h2 id="source">Source</h2>
+    <p>The Rust crate, the recorded vectors and the property list are kept in <code>verification/</code> in the project repository. The contracts it mirrors are a fork of Liquidity Book v2.2; see <a href="/docs#lb">Built on Liquidity Book</a>.</p>
+  </article>
+</main>
+<footer class="afoot">
+  <div class="wrap afoot-in">
+    <div class="l"><img src="/brand/sun-96.webp" alt="" width="20" height="20"><b>Palantius</b><span class="mono dim">The DLMM for Robinhood Chain</span></div>
+    <div class="ca ca-foot"><span class="ca-l">CA</span><code class="ca-a">0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92</code><button class="ca-c" type="button" data-ca="0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" aria-label="Copy the PALANTIUS contract address">Copy</button><a class="ca-b" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy</a></div>
+    <nav aria-label="Footer">
+      <a class="chain-plate sm" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" aria-label="Built for Robinhood Chain, opens its explorer"><span class="ep-well"><img src="/img/logos/robinhood-chain.svg" alt="" width="16" height="16"></span><span class="ep-name">Robinhood Chain</span></a>
+      <a href="/docs">Docs</a>
+      <a href="/verify">Verification</a>
+      <a href="/mcp">MCP</a>
+      <a href="/agentic">Agentic</a>
+      <a href="/forum">Forum</a>
+      <a data-x>X</a>
+      <a data-gh>GitHub</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <span class="mono dim">&copy; 2026 Palantius</span>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

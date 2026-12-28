@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Palantius MCP: agents read pools, quotes and verification status | Palantius</title>
+<meta name="description" content="A public, read-only MCP server for Palantius on Robinhood Chain. AI agents can read every pool, quote swaps and check the Aristotle verification status. No keys, no writes, cannot move funds.">
+<meta property="og:title" content="Palantius MCP: agents read pools, quotes and verification status">
+<meta property="og:description" content="Add https://palantius.app/api/mcp to Claude, Cursor or any MCP client. Read-only: pools, quotes, verification status.">
+</head>
+<body class="app">
+<!--@top:mcp-->
+<main class="app-main wrap">
+  <article class="prose vfy mcp">
+    <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i>Read-only</p>
+    <h1>Agents can read Palantius pools, quotes and verification status</h1>
+    <p class="lead">Palantius runs a public MCP server. Add one URL to Claude, Cursor or any client that speaks the Model Context Protocol, and an agent can list every pool on Robinhood Chain, read bins and fees, quote a swap, check the formal verification status, read a wallet's position and plan a deposit or a rebalance as unsigned transactions. It only reads.</p>
+
+    <div class="vfy-facts" role="list">
+      <div class="vfy-fact" role="listitem"><span>Endpoint</span><b class="mono mcp-url">palantius.app/<wbr>api/mcp</b></div>
+      <div class="vfy-fact" role="listitem"><span>Transport</span><b>Streamable HTTP</b></div>
+      <div class="vfy-fact" role="listitem"><span>Tools</span><b>8</b></div>
+      <div class="vfy-fact" role="listitem"><span>Keys or sign-in</span><b>None</b></div>
+    </div>
+
+    <h2 id="setup">Set it up</h2>
+    <h3>Claude Code</h3>
+    <pre class="wrap"><code>claude mcp add --transport http palantius https://palantius.app/api/mcp</code></pre>
+    <h3>claude.ai and Claude Desktop</h3>
+    <p>Settings &gt; Connectors &gt; Add custom connector. Name it Palantius and paste the URL:</p>
+    <pre><code>https://palantius.app/api/mcp</code></pre>
+    <h3>Cursor</h3>
+    <p>In <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p>
+    <pre><code>{
+  "mcpServers": {
+    "palantius": {
+      "url": "https://palantius.app/api/mcp"
+    }
+  }
+}</code></pre>
+    <p>Any other MCP client: point it at <code>https://palantius.app/api/mcp</code> with the Streamable HTTP transport. No headers, no token.</p>
+
+    <h2 id="tools">Tools</h2>
+    <div class="mcp-tools">
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Inputs</th><th scope="col">What it returns</th></tr></thead>
+        <tbody>
+          <tr><td class="mono mt-n">list_pools</td><td class="mt-i" data-l="Inputs">none</td><td>Every pool from the factory: token symbols, bin step, active bin, price in the quote token, reserves, value in the quote token, the fee now, pair address.</td></tr>
+          <tr><td class="mono mt-n">get_pool</td><td class="mt-i" data-l="Inputs"><code>pair</code></td><td>One pool: active bin and price, base fee and variable fee right now, reserves, liquidity in the bins 10 below to 10 above the active one, explorer link.</td></tr>
+          <tr><td class="mono mt-n">quote_swap</td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>amount_in</code>, <code>token_in</code> or <code>swap_for_y</code></td><td>A read-only quote: amount out, fee, price impact, bins crossed, effective price, and the best route the Palantius quoter finds across bin steps.</td></tr>
+          <tr><td class="mono mt-n">get_verification</td><td class="mt-i" data-l="Inputs">none</td><td>The <a href="/verify">verification</a> status: the Rust reference, 8,454 recorded vectors, properties P1 to P15 and their statuses, and the scope note.</td></tr>
+          <tr><td class="mono mt-n">palantius_info</td><td class="mt-i" data-l="Inputs">none</td><td>Chain id, explorer, factory, router, quoter and lens addresses, docs and this endpoint.</td></tr>
+          <tr><td class="mono mt-n">get_position</td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code></td><td>Every bin a wallet holds in a pool with its share of the reserves, the active bin, the range, and whether the active bin is in it or how far out and on which side.</td></tr>
+          <tr><td class="mono mt-n">plan_position</td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code>, <code>strategy</code>, <code>binsLeft</code>, <code>binsRight</code>, <code>amountX</code>, <code>amountY</code></td><td>A deposit in Spot, Curve or Bid-Ask around the active bin, amounts in whole tokens: the bins, what goes into each, and the unsigned transactions to send it.</td></tr>
+          <tr><td class="mono mt-n">plan_rebalance</td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code>, <code>rules</code>, <code>lastActionAt</code></td><td>Hold, place or replace for one pool under rules you set first, with the unsigned transactions in order. See <a href="/agentic">Agentic DLMM</a>.</td></tr>
+          <tr><td class="mono mt-n">locksley_check</td><td class="mt-i" data-l="Inputs"><code>query</code></td><td>An integration with OffRouter's <a href="https://huggingface.co/OffRouter/locksley-27b" target="_blank" rel="noopener">Locksley</a> tools: whether a token address, ticker or company is an official Robinhood Stock Token, its issuer, the reference stock's last close, whether minting is open, and recent company news. Read-only, never a buy or sell call.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>pair</code> takes a pair address or a name such as <code>ETH/USDG</code>, <code>GME/USDG</code> or <code>NVDA/USDG@10</code>. Prices are token Y per 1 token X in whole tokens, and every number comes back as a string.</p>
+
+    <h2 id="example">Example</h2>
+    <p>Asked in Claude Code: "What would 0.1 USDG buy in Palantius's ETH pool?" The agent calls <code>quote_swap</code>:</p>
+    <pre><code>&gt; quote_swap { "pair": "ETH/USDG", "amount_in": "0.1", "token_in": "USDG" }
+
+{
+  "readOnly": "Read-only: computed from on-chain view calls. Nothing is signed or sent by this server ...",
+  "pair": "0x99ad75d2fdaf8bb2dd032ed15f928c634ddb87a3",
+  "name": "WETH/USDG",
+  "direction": "USDG -&gt; WETH",
+  "amountIn": "0.1",
+  "amountOut": "0.0000681509",
+  "fee": "0.000101 USDG",
+  "priceImpact": "0.0999%",
+  "binsCrossed": "1",
+  "poolPrice": "1464.3846 USDG per WETH (active bin 8368256)",
+  "quoter": { "bestBinStep": "10", "amountOut": "0.0000681509", "samePairAsAsked": true }
+}</code></pre>
+    <p class="dim">Sample values, shortened. Live answers change with every swap.</p>
+    <p>The same call over plain HTTP, without a client:</p>
+    <pre><code>curl -s https://palantius.app/api/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"list_pools","arguments":{}}}'</code></pre>
+
+    <h2 id="read-only">Read-only, in plain words</h2>
+    <div class="callout">
+      <p>This server only reads. It makes view calls to Palantius's lens, quoter and pairs on Robinhood Chain and returns what they say. It holds no keys, asks for none, never signs and never sends a transaction, so it cannot move funds, yours or anyone else's. A quote is not an order: to swap or add liquidity, use the <a href="/app">app</a> or the <a href="https://t.me/palantius_bot" target="_blank" rel="noopener">Telegram bot</a> with your own wallet.</p>
+      <p><code>plan_position</code> and <code>plan_rebalance</code> return unsigned transactions. They do nothing until the owner of the wallet signs and sends them, from a wallet or from an agent the owner runs: see <a href="/agentic">Agentic DLMM</a>.</p>
+      <p>Tool names and fields may still grow; existing ones will keep their meaning.</p>
+    </div>
+
+    <h2 id="source">More</h2>
+    <p>Contracts and addresses: <a href="/docs">Docs</a>. Formal verification with Aristotle: <a href="/verify">Verification</a>.</p>
+  </article>
+</main>
+<!--@foot-->
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Formal verification with Aristotle | Palantius</title>
+<meta name="description" content="Palantius's bin math, prices, fees and swap steps, as a Rust reference checked bit for bit against the Solidity on recorded vectors, with properties for Aristotle, Harmonic's formal verification AI, to prove. In progress.">
+<meta property="og:title" content="Palantius: formal verification with Aristotle">
+<meta property="og:description" content="A Rust reference of Palantius's DLMM math, matched to the Solidity on recorded vectors, with properties for Aristotle to prove. In progress.">
+</head>
+<body class="app">
+<!--@top:verify-->
+<main class="app-main wrap">
+  <article class="prose vfy">
+    <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i>In progress</p>
+    <h1>Formal verification with Aristotle</h1>
+    <p class="lead">The math behind every Palantius bin, price and fee is going through Aristotle, Harmonic's formal verification AI. The work is ongoing: the properties are written, the Rust reference is checked against the Solidity libraries on recorded vectors, and two proof runs are in: Aristotle proved all five fee properties and all seven price properties, 12 of 15.</p>
+
+    <p class="vfy-hm"><b>Aristotle integration with HarmonicMath: ongoing</b></p>
+
+    <div class="vfy-facts" role="list">
+      <div class="vfy-fact" role="listitem"><span>Properties</span><b><!--@verify-count--></b></div>
+      <div class="vfy-fact" role="listitem"><span>Recorded vectors</span><b><!--@verify-vectors--></b></div>
+      <div class="vfy-fact" role="listitem"><span>Proof runs</span><b><!--@verify-runcount--></b></div>
+      <div class="vfy-fact" role="listitem"><span>Status updated</span><b><!--@verify-updated--></b></div>
+    </div>
+
+    <h2 id="aristotle">What Aristotle is</h2>
+    <p>Aristotle is the formal verification AI built by Harmonic (<a href="https://x.com/HarmonicMath" target="_blank" rel="noopener">@HarmonicMath</a> on X). Given code and properties stated in plain English, it writes a machine-checked proof that each property holds for every input that meets its preconditions, or it returns a counterexample. Proofs are machine-checked in Lean under the assumptions each run states, so a result does not rest on trusting the model that found it. More at <a href="https://aristotle.harmonic.fun" target="_blank" rel="noopener">aristotle.harmonic.fun</a>.</p>
+    <p>Aristotle verifies Rust, C and Verilog. It does not read Solidity, which is why Palantius's math has a Rust reference (below).</p>
+
+    <h2 id="why">Why a DLMM's math is worth proving</h2>
+    <ul>
+      <li><b>One routine prices every bin.</b> Each bin's price is <code>(1 + binStep / 10,000) ^ (id - 2^23)</code>, computed by a single fixed-point <code>pow</code>, and the reverse direction by a <code>log2</code>. A mistake there is a mistake in every pool.</li>
+      <li><b>Fees and swap amounts are integer math.</b> Each division rounds up or down on purpose, so the pool, not the trader, keeps the dust. One rounding in the wrong direction, an off-by-one, or an overflow is a loss that repeats with every swap.</li>
+      <li><b>Tests sample; proofs cover.</b> A test checks the inputs someone thought of. A proof covers every input in the stated range: all 200 bin steps, every bin id in range, every amount that fits in 128 bits.</li>
+    </ul>
+
+    <h2 id="approach">The approach</h2>
+    <ol class="vfy-steps">
+      <li><b>Rust reference.</b> The pure math of the contracts, ported line by line with the same integer widths and rounding: the price helper, the 128.128 <code>pow</code> and <code>log2</code>, the full-precision multiply and divide, the fee helper and the bin amount math. It is the crate <code>verification/palantius-math</code> in the project repository.</li>
+      <li><b>Matched to the Solidity.</b> A Foundry script runs the real Solidity libraries over all bin steps 1 to 200 and edge ids, and records inputs and outputs as vectors. The Rust must reproduce every one bit for bit, reverts included: <!--@verify-vectors-sentence--></li>
+      <li><b>Proofs.</b> Aristotle is asked to prove the properties below on the Rust reference. The results and assumptions of each run are on this page.</li>
+    </ol>
+
+    <h2 id="properties">Properties</h2>
+    <p>Each property names the exact function it covers. Full statements, preconditions and assumptions are in <code>verification/PROPERTIES.md</code> in the project repository.</p>
+    <div class="vfy-table">
+      <table>
+        <thead><tr><th scope="col">Id</th><th scope="col">Area</th><th scope="col">Property</th><th scope="col">Function</th><th scope="col">Status</th></tr></thead>
+        <tbody><!--@verify-rows--></tbody>
+      </table>
+    </div>
+
+    <h2 id="runs">Runs</h2>
+    <!--@verify-runs-->
+
+    <h2 id="scope">Scope, in plain words</h2>
+    <div class="callout">
+      <p>Proofs cover the Rust reference implementation, which matches the Solidity libraries on the recorded vectors. They are not a proof of the deployed contracts: the vectors show agreement on the inputs recorded, not on every input, and the contracts' storage, tokens, hooks and the EVM itself are outside the proofs.</p>
+      <p>This is work in progress. Run 1 (fees, P9 to P13) and run 2 (prices, P1 to P7) ended on 13 Dec 2026 UTC with every property proved; P8, P14 and P15 stay planned for run 3 until a run reports on them, and statuses here change only from a run's published result. Proofs cover the Rust reference, not the deployed contracts; the Rust matches the Solidity on the recorded vectors.</p>
+    </div>
+
+    <h2 id="mcp">For agents</h2>
+    <p>Agents can read this status, every pool and swap quotes through Palantius's read-only MCP server, tool <code>get_verification</code>: <a href="/mcp">palantius.app/mcp</a>.</p>
+
+    <h2 id="source">Source</h2>
+    <p>The Rust crate, the recorded vectors and the property list are kept in <code>verification/</code> in the project repository. The contracts it mirrors are a fork of Liquidity Book v2.2; see <a href="/docs#lb">Built on Liquidity Book</a>.</p>
+  </article>
+</main>
+<!--@foot-->
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

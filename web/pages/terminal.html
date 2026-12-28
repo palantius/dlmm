@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="stylesheet" href="/css/market.css">
+<title>Terminal | Palantius</title>
+<meta name="description" content="Live candles, trades and new launches on Robinhood Chain, next to the Palantius pool of every market.">
+<meta property="og:title" content="Palantius Terminal">
+</head>
+<body class="app mktp">
+<!--@top:terminal-->
+<main class="mkt">
+  <h1 class="sr">Palantius Terminal</h1>
+  <section class="panel mkt-bar" aria-label="Selected market">
+    <button class="mkt-pick" id="t-pick" type="button" aria-label="Choose a market"><span id="t-logo"><i class="skel"></i></span><span><b id="t-sym">&nbsp;</b><small id="t-name">&nbsp;</small></span></button>
+    <div class="mkt-px"><b id="t-px"><i class="skel"></i></b><span id="t-chg"></span></div>
+    <dl class="mkt-kv">
+      <div><dt>1h</dt><dd id="t-h1">-</dd></div>
+      <div><dt>High 24h</dt><dd id="t-hi">-</dd></div>
+      <div><dt>Low 24h</dt><dd id="t-lo">-</dd></div>
+      <div><dt>Volume 24h</dt><dd id="t-vol">-</dd></div>
+      <div><dt>Trades 24h</dt><dd id="t-n">-</dd></div>
+    </dl>
+    <nav class="seg mkt-sw" aria-label="View"><a href="/terminal" aria-current="page">Terminal</a><a href="/dashboard">Dashboard</a></nav>
+  </section>
+
+  <div class="mkt-grid">
+    <aside class="panel mkt-list" id="mkt-list" aria-label="Markets">
+      <label class="mkt-q"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="t-q" type="search" placeholder="Search markets" autocomplete="off" spellcheck="false" aria-label="Search markets"><kbd>/</kbd></label>
+      <div class="mkt-sort" role="group" aria-label="Sort markets"><button type="button" data-so="vol" aria-pressed="true">Volume</button><button type="button" data-so="up" aria-pressed="false">Gainers</button><button type="button" data-so="dn" aria-pressed="false">Losers</button><button type="button" data-so="fav" aria-pressed="false">Starred</button></div>
+      <div class="mkt-rows" id="t-rows"><div class="mkt-wait">Reading the markets...</div></div>
+    </aside>
+
+    <section class="mkt-mid">
+      <div class="panel mkt-chart" id="t-cp" aria-label="Price chart">
+        <div class="mkt-tools">
+          <span class="seg" role="group" aria-label="Candle size" id="t-tf"><button type="button" data-tf="1" aria-pressed="false">1m</button><button type="button" data-tf="5" aria-pressed="true">5m</button><button type="button" data-tf="15" aria-pressed="false">15m</button><button type="button" data-tf="60" aria-pressed="false">1h</button><button type="button" data-tf="240" aria-pressed="false">4h</button></span>
+          <span class="mkt-stu" role="group" aria-label="Studies" id="t-stu"></span>
+          <span class="mkt-ic"><button type="button" id="t-tab" aria-pressed="false" title="Candles as a table">Table</button><button type="button" id="t-full" aria-pressed="false" title="Fill the window (F)">Expand</button></span>
+        </div>
+        <p class="mkt-read" id="t-read" aria-live="off">&nbsp;</p>
+        <div class="mkt-plot" id="t-plot"></div>
+        <div class="mkt-table" id="t-table" hidden></div>
+        <p class="mkt-note" id="t-note">&nbsp;</p>
+      </div>
+      <div class="panel mkt-feed">
+        <div class="tabs" role="tablist" aria-label="Feeds" id="t-tabs"><button type="button" role="tab" data-fd="tape" aria-selected="true">Trades</button><button type="button" role="tab" data-fd="all" aria-selected="false">Whole market</button><button type="button" role="tab" data-fd="launch" aria-selected="false">New launches</button></div>
+        <div class="mkt-scroll" id="t-feed"><div class="mkt-wait">Reading trades...</div></div>
+        <p class="mkt-note" id="t-fnote">&nbsp;</p>
+      </div>
+    </section>
+
+    <aside class="mkt-side">
+      <section class="panel mkt-pool" aria-labelledby="tp-h"><h2 id="tp-h">Palantius pool</h2><div id="t-pool"><div class="mkt-wait">Reading the pool...</div></div></section>
+      <section class="panel mkt-lad" aria-labelledby="tl-h">
+        <h2 id="tl-h">Ladder planner</h2>
+        <div class="mkt-f2"><label>Deposit<span class="mkt-in"><i>$</i><input id="l-usd" inputmode="decimal" value="1000" autocomplete="off"></span></label><label>Range<span class="mkt-in"><i>&plusmn;</i><input id="l-rg" inputmode="decimal" value="3" autocomplete="off"><i>%</i></span></label></div>
+        <span class="seg mkt-sh" role="group" aria-label="Shape"><button type="button" data-sh="spot" aria-pressed="true">Spot</button><button type="button" data-sh="curve" aria-pressed="false">Curve</button><button type="button" data-sh="bidask" aria-pressed="false">Bid-Ask</button></span>
+        <div class="mkt-bins" id="l-bins"></div>
+        <dl class="mkt-dl" id="l-out"></dl>
+      </section>
+      <section class="panel mkt-al" aria-labelledby="ta-h">
+        <h2 id="ta-h">Price alerts</h2>
+        <form id="a-form" class="mkt-af"><span class="mkt-in"><i>$</i><input id="a-px" inputmode="decimal" placeholder="Price" autocomplete="off" aria-label="Alert price"></span><button class="btn btn-fire btn-sm" type="submit">Add</button></form>
+        <div id="a-list"></div>
+        <p class="mkt-note">Alerts are kept in this browser and work while this page is open. For alerts on your positions any time, use <a data-tg>the Telegram bot</a>.</p>
+      </section>
+    </aside>
+  </div>
+  <p class="mkt-foot" id="t-foot"><span id="t-st"><i class="dot"></i>Connecting</span><span class="keys"><kbd>/</kbd> search <kbd>&uarr;</kbd><kbd>&darr;</kbd> market <kbd>1</kbd>-<kbd>5</kbd> candle size <kbd>F</kbd> expand <kbd>S</kbd> star</span></p>
+</main>
+<!--@foot-->
+<script type="module" src="/js/terminal.js"></script>
+</body>
+</html>

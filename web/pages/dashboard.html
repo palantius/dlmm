@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="stylesheet" href="/css/market.css">
+<title>Dashboard | Palantius</title>
+<meta name="description" content="Every listed market on Robinhood Chain at a glance: prices, volume, movers, the trade tape and new launches, live from the chain.">
+<meta property="og:title" content="Palantius Dashboard">
+</head>
+<body class="app mktp">
+<!--@top:dashboard-->
+<main class="mkt">
+  <section class="panel mkt-bar" aria-label="Dashboard">
+    <h1 style="margin:0;font:400 27px/1.1 var(--serif)">Market dashboard</h1>
+    <nav class="seg mkt-sw" aria-label="View"><a href="/terminal">Terminal</a><a href="/dashboard" aria-current="page">Dashboard</a></nav>
+  </section>
+  <section class="db-k" style="margin-top:10px" aria-label="The market in numbers">
+    <div class="panel"><span class="l">ETH</span><b id="k-eth"><i class="skel"></i></b><small id="k-eth-s">&nbsp;</small></div>
+    <div class="panel"><span class="l">Volume, 24h</span><b id="k-vol"><i class="skel"></i></b><small id="k-vol-s">&nbsp;</small></div>
+    <div class="panel"><span class="l">Trades, 24h</span><b id="k-n"><i class="skel"></i></b><small id="k-n-s">&nbsp;</small></div>
+    <div class="panel"><span class="l">Up and down</span><b id="k-br"><i class="skel"></i></b><small id="k-br-s">&nbsp;</small></div>
+    <div class="panel"><span class="l">New launches, 24h</span><b id="k-l"><i class="skel"></i></b><small>on Pons</small></div>
+    <div class="panel"><span class="l">Palantius pools</span><b id="k-p"><i class="skel"></i></b><small id="k-p-s">&nbsp;</small></div>
+  </section>
+  <section class="panel db-map" aria-labelledby="m-h">
+    <div class="db-h"><h2 id="m-h">Market map</h2><p>Tile area follows 24h volume, on a square-root scale. <span class="db-key">-5%<i></i>+5%</span></p></div>
+    <div class="db-tree" id="tree"><div class="mkt-wait">Reading the markets...</div></div>
+  </section>
+  <section class="db-3" aria-label="Movers">
+    <div class="panel"><h2>Top gainers</h2><div id="mv-up"></div></div>
+    <div class="panel"><h2>Top losers</h2><div id="mv-dn"></div></div>
+    <div class="panel"><h2>Most traded</h2><div id="mv-vol"></div></div>
+  </section>
+  <section class="db-2">
+    <div class="panel"><h2>New launches</h2><div class="mkt-scroll" id="launch"><div class="mkt-wait">Reading launches...</div></div><p class="mkt-note">New tokens on Pons, read from its contracts. Anyone can launch one: Palantius does not list, check or endorse them.</p></div>
+    <div class="panel"><h2>Trade tape</h2><div class="mkt-scroll" id="tape"><div class="mkt-wait">Reading trades...</div></div><p class="mkt-note">Swaps in every listed market. A row opens its transaction.</p></div>
+  </section>
+  <section class="panel db-t" aria-labelledby="a-h"><h2 id="a-h">All markets</h2><div class="sc" id="tbl"><div class="mkt-wait">Reading the markets...</div></div></section>
+  <p class="mkt-foot"><span id="t-st"><i class="dot"></i>Connecting</span><span id="cov"></span></p>
+</main>
+<!--@foot-->
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

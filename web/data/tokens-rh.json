@@ -1,0 +1,381 @@
+{
+ "about": "Robinhood Chain tokens Palantius lists: WETH, USDG and every Robinhood stock token with two or more live Uniswap v3 pools and a real logo (market scan 2026-12-12; registry = the Robinhood stock token factory Deployed events). Addresses only; prices are read live. Added 2026-12-18: SONY, SPOT, DKNG and HAS, the four Stock Tokens Robinhood announced on Dec 17 (same factory 0x4783C67b63dE2B358Ac5951a7D41F47A38F3C046 and beacon implementation as the rest; each already had live Uniswap pools on Robinhood Chain, DexScreener 2026-12-18).",
+ "chainId": 4663,
+ "takenAt": "2026-12-12",
+ "tokens": [
+  {
+   "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+   "symbol": "WETH",
+   "name": "Wrapped Ether",
+   "decimals": 18,
+   "kind": "major"
+  },
+  {
+   "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "symbol": "USDG",
+   "name": "Global Dollar",
+   "decimals": 6,
+   "kind": "stable"
+  },
+  {
+   "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+   "symbol": "NVDA",
+   "name": "NVIDIA",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "NVDA",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+   "symbol": "SPCX",
+   "name": "SpaceX",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SPCX",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xa30FA36Db767ad9eD3f7a60fC79526fB4d56D344",
+   "symbol": "USO",
+   "name": "US Oil Fund",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "USO",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373",
+   "symbol": "ANT",
+   "name": "Anthropic",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "ANT",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xC9a981FEE1F9DEc688bb123ccDeCc63D0deBFC4e",
+   "symbol": "GLD",
+   "name": "Gold Trust",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "GLD",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+   "symbol": "TSLA",
+   "name": "Tesla",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "TSLA",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xD5f3879160bc7c32ebb4dC785F8a4F505888de68",
+   "symbol": "QQQ",
+   "name": "Nasdaq-100 ETF",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "QQQ",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xdF0992E440dD0be65BD8439b609d6D4366bf1CB5",
+   "symbol": "CRCL",
+   "name": "Circle",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "CRCL",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+   "symbol": "SPY",
+   "name": "S&P 500 ETF",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SPY",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+   "symbol": "META",
+   "name": "Meta",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "META",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x43B07D15cE533bEc5476d70C22a78a1B2B662155",
+   "symbol": "MRNA",
+   "name": "Moderna",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "MRNA",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xCceE82fE024c36fA15E1005edE3E9e4787e23D09",
+   "symbol": "HIMS",
+   "name": "Hims & Hers",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "HIMS",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x05b37Fb53A299a1b874A619e1c4C404D52C36F4C",
+   "symbol": "RDDT",
+   "name": "Reddit",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "RDDT",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+   "symbol": "AAPL",
+   "name": "Apple",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "AAPL",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC",
+   "symbol": "AMD",
+   "name": "AMD",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "AMD",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x411eFb0E7f985935DAec3D4C3ebaEa0d0AD7D89f",
+   "symbol": "SLV",
+   "name": "Silver Trust",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SLV",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+   "symbol": "GOOGL",
+   "name": "Alphabet",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "GOOGL",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x92FD66527192E3e61d4DDd13322Aa222DE86F9B5",
+   "symbol": "SGOV",
+   "name": "iShares 0-3 Month Treasury",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SGOV",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x1b0E319c6A659F002271B69dB8A7df2F911c153E",
+   "symbol": "GME",
+   "name": "GameStop",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "GME",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+   "symbol": "LLY",
+   "name": "Eli Lilly",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "LLY",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xE0444EF8BF4eD74f74FD73686e2ddF4C1c5591E8",
+   "symbol": "NFLX",
+   "name": "Netflix",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "NFLX",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xec262a75e413fAfD0dF80480274532C79D42da09",
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "MSTR",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A",
+   "symbol": "PLTR",
+   "name": "Palantir",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "PLTR",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x408c14038a04f7bD235329E26d2bf569ee20e250",
+   "symbol": "NU",
+   "name": "Nu Holdings",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "NU",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x05a3d1Cd21d0C88145E82600E62e7E496e0F222B",
+   "symbol": "AMC",
+   "name": "AMC Entertainment",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "AMC",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x822CC93fFD030293E9842c30BBD678F530701867",
+   "symbol": "BE",
+   "name": "Bloom Energy",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "BE",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x58FfE4a942d3885bAa22D7520691F611EF09e7AA",
+   "symbol": "TSM",
+   "name": "Taiwan Semiconductor",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "TSM",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x1D11f0496982706C5e14A514D4E79F2e6BdE4516",
+   "symbol": "DJT",
+   "name": "Trump Media",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "DJT",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xF0C4BF4C582cb3836e98394b1d4e7B7281101bE8",
+   "symbol": "RBLX",
+   "name": "Roblox",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "RBLX",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x980dcf6766FA79f5Cf0c4AAdb3ab477ff15a9619",
+   "symbol": "IBM",
+   "name": "IBM",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "IBM",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x03DfbBE0AC4E7bCDaFd08eD41A400326B77D8c80",
+   "symbol": "JNJ",
+   "name": "Johnson & Johnson",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "JNJ",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x59818904ab4cE163b3cE4FfB64f2D6Ca02c434B4",
+   "symbol": "QUBT",
+   "name": "Quantum Computing Inc.",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "QUBT",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x7066A64c24e4206CD62E83bf198c1E7EB361F51e",
+   "symbol": "PFE",
+   "name": "Pfizer",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "PFE",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0xad25Ac6C84D497db898fa1E8387bf6Af3532a1c4",
+   "symbol": "BABA",
+   "name": "Alibaba",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "BABA",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x62fd0668e10D8B72339BE2DCF7643001688ff13B",
+   "symbol": "MRVL",
+   "name": "Marvell",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "MRVL",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x4D21483a44Bf67a86b77E3dA301411880797D452",
+   "symbol": "BA",
+   "name": "Boeing",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "BA",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x8B8dAa9d27741528F567221eD724aBB963D9aB26",
+   "symbol": "SONY",
+   "name": "Sony Group",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SONY",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x94e1c8e6009F4E4717388c02Bed4C08f1Fce7407",
+   "symbol": "SPOT",
+   "name": "Spotify",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "SPOT",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x0ef754390Ff70Ee1F2326B3be86f3E51BD0e425c",
+   "symbol": "DKNG",
+   "name": "DraftKings",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "DKNG",
+   "issuer": "Robinhood"
+  },
+  {
+   "address": "0x4CB1967BF60DEeb4BE4D3274dC319958EFF2f0AA",
+   "symbol": "HAS",
+   "name": "Hasbro",
+   "decimals": 18,
+   "kind": "stock",
+   "underlying": "HAS",
+   "issuer": "Robinhood"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "palantius",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build:pages": "node tools/build-pages.mjs"
+  }
+}

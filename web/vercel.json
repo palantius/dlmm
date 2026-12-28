@@ -1,0 +1,87 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "git": {
+    "deploymentEnabled": false
+  },
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30,
+      "includeFiles": "data/{deployments,verify}.json"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/pools",
+      "destination": "/app",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/market/:path*",
+      "destination": "https://your-backend.example/market/:path*"
+    },
+    {
+      "source": "/api/pnl/:path*",
+      "destination": "https://your-backend.example/pnl/:path*"
+    },
+    {
+      "source": "/api/forum/:path*",
+      "destination": "https://your-backend.example/forum/:path*"
+    },
+    {
+      "source": "/e/:key.png",
+      "destination": "https://your-backend.example/e/:key.png"
+    },
+    {
+      "source": "/e/:key",
+      "destination": "https://your-backend.example/e/:key"
+    },
+    {
+      "source": "/pool/:addr",
+      "destination": "/pool"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(fonts|img|brand)/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=60, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "key": "referrer-policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "x-frame-options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}

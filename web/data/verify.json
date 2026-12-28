@@ -1,0 +1,157 @@
+{
+  "title": "Formal verification with Aristotle",
+  "updated": "2026-12-13T08:40:00Z",
+  "stage": "prelim",
+  "vectors": 8454,
+  "vectorsNote": "Rust reference outputs must equal the Solidity libraries bit for bit on every recorded vector.",
+  "crate": "verification/palantius-math",
+  "runs": [
+    {
+      "id": "Run 1",
+      "date": "2026-12-13T05:56:00Z",
+      "summary": "Fees, P9 to P13: all five proved by Aristotle for every u128 input, exactly as stated, on the Rust reference (release build, overflow checks on). The rows saying every call returns are proved too, under one stated assumption: stack memory never runs out."
+    },
+    {
+      "id": "Run 2",
+      "date": "2026-12-13T08:29:00Z",
+      "summary": "Prices, P1 to P7: all seven proved by Aristotle, exactly as stated, no counterexamples, with the dependencies verified from source. The rows saying every call returns are proved under the same stack-memory assumption."
+    }
+  ],
+  "properties": [
+    {
+      "id": "P1",
+      "area": "Price",
+      "fn": "price::get_base",
+      "title": "Base is exact",
+      "statement": "For every bin step s (u16), get_base(s) = 2^128 + floor(s * 2^128 / 10000), and for s in 1..=200 it lies strictly between 2^128 and 2^129.",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus all 65,536 inputs checked"
+    },
+    {
+      "id": "P2",
+      "area": "Price",
+      "fn": "price::get_exponent",
+      "title": "Exponent is exact",
+      "statement": "For every id (u24), get_exponent(id) = id - 2^23. Never panics.",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus sampled"
+    },
+    {
+      "id": "P3",
+      "area": "Price",
+      "fn": "price::get_price_from_id",
+      "title": "Price defined on the valid range",
+      "statement": "For s in 1..=200 and |id - 2^23| <= floor(800000 / s), get_price_from_id(id, s) returns Ok(p) with p > 0. For any id and s it returns Ok or PowUnderflow and never panics.",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus 9,404,874 (s, id) pairs evaluated"
+    },
+    {
+      "id": "P4",
+      "area": "Price",
+      "fn": "price::get_price_from_id",
+      "title": "Price rises with the bin id",
+      "statement": "For s in 1..=200 and ids id, id+1 with |id - 2^23| <= floor(780000 / s): price(id+1, s) > price(id, s).",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus 9,404,874 pairs evaluated"
+    },
+    {
+      "id": "P5",
+      "area": "Price",
+      "fn": "price::get_price_from_id",
+      "title": "Center bin is price 1",
+      "statement": "For every bin step s, get_price_from_id(2^23, s) = 2^128 (1.0 in 128.128).",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus all 65,536 inputs checked"
+    },
+    {
+      "id": "P6",
+      "area": "Price",
+      "fn": "price::get_id_from_price",
+      "title": "Price to id round trip",
+      "statement": "For s in 1..=200 and |id - 2^23| <= floor(780000 / s): get_id_from_price(get_price_from_id(id, s), s) = id exactly.",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus 9,404,874 pairs evaluated"
+    },
+    {
+      "id": "P7",
+      "area": "Math",
+      "fn": "u128x128::log2, u128x128::pow",
+      "title": "log2 and pow fail only as documented",
+      "statement": "log2(x) fails with LogUnderflow if and only if x = 0. pow(x, y) returns Ok or PowUnderflow, and always PowUnderflow when |y| >= 2^20. Neither panics.",
+      "status": "Proved",
+      "evidence": "Aristotle run 2 (Lean), plus 575 vectors + sampled"
+    },
+    {
+      "id": "P8",
+      "area": "Math",
+      "fn": "u256x256::mul_div_*, mul_shift_*, shift_div_*",
+      "title": "Full-precision division is exact",
+      "statement": "mul_div_round_down(x, y, d) = floor(x*y/d). It fails if and only if d = 0 or the result does not fit in 256 bits. The round-up variants add 1 exactly when the remainder is non-zero. The shift variants follow the same rules with 2^offset.",
+      "status": "Planned",
+      "evidence": "725 vectors"
+    },
+    {
+      "id": "P9",
+      "area": "Fees",
+      "fn": "fee::get_fee_amount_from, get_fee_amount, get_composition_fee",
+      "title": "Fee cap enforced",
+      "statement": "Each function fails with FeeTooLarge iff total_fee > MAX_FEE = 10^17 (10%), and otherwise never panics or truncates.",
+      "status": "Proved",
+      "evidence": "Aristotle run 1 (Lean), plus 480 vectors + sampled"
+    },
+    {
+      "id": "P10",
+      "area": "Fees",
+      "fn": "fee::get_fee_amount_from",
+      "title": "Fee never exceeds 10% (rounded up)",
+      "statement": "For total_fee <= MAX_FEE: get_fee_amount_from(a, f) = ceil(a * f / 10^18) <= ceil(a / 10) <= a.",
+      "status": "Proved",
+      "evidence": "Aristotle run 1 (Lean), plus sampled"
+    },
+    {
+      "id": "P11",
+      "area": "Fees",
+      "fn": "fee::get_fee_amount",
+      "title": "Fee on top is exact",
+      "statement": "For total_fee <= MAX_FEE: get_fee_amount(a, f) = ceil(a * f / (10^18 - f)) and fits in u128.",
+      "status": "Proved",
+      "evidence": "Aristotle run 1 (Lean), plus sampled"
+    },
+    {
+      "id": "P12",
+      "area": "Fees",
+      "fn": "fee::get_composition_fee",
+      "title": "Composition fee bound",
+      "statement": "For total_fee <= MAX_FEE: get_composition_fee(a, f) = floor(a * f * (f + 10^18) / 10^36) <= floor(11 * a / 100).",
+      "status": "Proved",
+      "evidence": "Aristotle run 1 (Lean), plus sampled"
+    },
+    {
+      "id": "P13",
+      "area": "Fees",
+      "fn": "fee::get_protocol_fee_amount",
+      "title": "Protocol fee below the fee",
+      "statement": "Fails with ProtocolShareTooLarge iff share > 2500; otherwise get_protocol_fee_amount(fee, share) = floor(fee * share / 10000) <= fee / 4 <= fee.",
+      "status": "Proved",
+      "evidence": "Aristotle run 1 (Lean), plus 160 vectors + sampled"
+    },
+    {
+      "id": "P14",
+      "area": "Bins",
+      "fn": "bin::get_amounts",
+      "title": "Swap step stays inside the bin",
+      "statement": "For s in 1..=200, active id in the P3 range and total fee <= MAX_FEE, on success: amount out <= bin reserve out, fee <= amount in <= amount left, and only the input token is charged. Never panics.",
+      "status": "Planned",
+      "evidence": "700 vectors"
+    },
+    {
+      "id": "P15",
+      "area": "Bins",
+      "fn": "bin::get_liquidity, bin::get_amount_out_of_bin",
+      "title": "Liquidity and withdrawals are bounded",
+      "statement": "get_liquidity(x, y, p) = p*x + y*2^128, or LiquidityOverflow when that exceeds 2^256 - 1. get_amount_out_of_bin never returns more than the bin reserves when burn <= supply.",
+      "status": "Planned",
+      "evidence": "360 vectors"
+    }
+  ]
+}

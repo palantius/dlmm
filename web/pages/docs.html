@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Docs | Palantius</title>
+<meta name="description" content="How Palantius works: price bins, liquidity shapes, dynamic fees, creating pools, the contracts on Robinhood Chain and the risks.">
+<meta property="og:title" content="Palantius docs">
+</head>
+<body class="app">
+<!--@top:docs-->
+<main class="app-main wrap">
+  <div class="doc">
+    <nav class="doc-nav" aria-label="On this page">
+      <a href="#bins">Bins and prices</a><a href="#shapes">Liquidity shapes</a><a href="#fees">Fees</a><a href="#positions">Positions</a><a href="#create">Creating a pool</a><a href="#stocks">Stock tokens</a><a href="#contracts">Contracts</a><a href="#lb">Built on Liquidity Book</a><a href="#risks">Risks</a>
+    </nav>
+    <article class="prose">
+      <h1>How Palantius works</h1>
+      <p class="lead">Palantius is a dynamic liquidity market maker (DLMM) on Robinhood Chain. Every pool splits its price range into bins; you choose where your liquidity sits, and swaps pay fees that rise with volatility.</p>
+
+      <h2 id="bins">Bins and prices</h2>
+      <p>A pool holds two tokens: the base token X and the quote token Y. Its prices are a ladder of bins, each one step above the last. The step is the pool's <b>bin step</b>, in basis points: at bin step 10, each bin's price is 0.10% above the one below.</p>
+      <p>The price of bin <code>id</code> is <code>(1 + binStep / 10,000) ^ (id - 2^23)</code>, adjusted for the two tokens' decimals. Exactly one bin is <b>active</b>: it holds both tokens and sets the pool's price. Bins below it hold only token Y; bins above it hold only token X.</p>
+      <p>A swap trades at the active bin's fixed price until that bin runs out of the token being bought, then moves to the next bin. So a trade that fits inside one bin has <b>no slippage</b>; a bigger one walks through as many bins as it needs.</p>
+
+      <h2 id="shapes">Liquidity shapes</h2>
+      <p>When you add liquidity you pick a range of bins around the price and a shape. Your two tokens are spread over the range in one transaction: token Y into the bins below the price, token X into the bins above, and both into the active bin.</p>
+      <table><thead><tr><th>Shape</th><th>Spread</th><th>Suits</th></tr></thead><tbody>
+        <tr><td>Spot</td><td>The same in every bin</td><td>Most pairs, a steady share of fees wherever the price goes</td></tr>
+        <tr><td>Curve</td><td>Most near the price, tapering to the edges</td><td>Calm or pegged pairs, the most fees while the price stays close</td></tr>
+        <tr><td>Bid-Ask</td><td>Most at the edges, least at the price</td><td>Volatile pairs, catching large moves in either direction</td></tr>
+      </tbody></table>
+      <p>The shape follows the price if it moves a few bins before your transaction lands (up to 5 bins); further than that and the deposit is refused, so nothing lands far from where you meant.</p>
+      <p>For a tour of the pool page, where you pick the shape and range and see your bins before you sign, read the <a href="/pro">DLMM PRO guide</a>.</p>
+
+      <h2 id="fees">Fees</h2>
+      <p>Every swap pays a fee made of two parts:</p>
+      <ul>
+        <li><b>Base fee</b>, fixed by the pool's bin step (the table below).</li>
+        <li><b>Variable fee</b>, which grows when swaps cross many bins in a short time and decays back to zero as the market calms. It pays liquidity providers more exactly when holding liquidity is riskiest.</li>
+      </ul>
+      <p>95% of each fee goes to the liquidity in the bins the swap crosses, shared by each provider's part of each bin. 5% goes to the protocol. A swap's total fee is capped at 10%.</p>
+      <table id="fee-table"><thead><tr><th>Bin step</th><th>Price step</th><th>Base fee</th></tr></thead><tbody></tbody></table>
+
+      <h2 id="positions">Positions</h2>
+      <p>Your share of each bin is a token your wallet holds, one balance per bin. Nothing is staked or locked: withdraw some or all of it whenever you like, and fees are paid out with your withdrawal (they accrue inside the bins).</p>
+      <p>While the price is inside your range you earn fees. When the price leaves your range, your liquidity sits entirely in one token and earns nothing until the price comes back, or until you move it.</p>
+
+      <h2 id="create">Creating a pool</h2>
+      <p>Anyone can open a pool for any Robinhood Chain token from <a href="/create">Create a pool</a>: choose the token, a quote asset (USDG or ETH), a bin step and a starting price. There is one pool per token, quote asset and bin step. Creating a pool adds no liquidity; add the first liquidity from the pool's page.</p>
+      <p>Before you create, the page compares your opening price with the price of the same pair on Robinhood Chain: a Palantius pool of it at another bin step when one has liquidity, otherwise the token's deepest Uniswap v3 pool, against USDG or ETH. It warns from a 2% gap, and from 10% it asks you to confirm, because traders take the first liquidity at that gap and the pool cannot be created again at that bin step. Where no price is found, check one yourself.</p>
+      <p>ETH is held as WETH inside pools. The app wraps and unwraps it for you, so your wallet spends and receives plain ETH.</p>
+
+      <h2 id="stocks">Stock tokens</h2>
+      <p>The stock tokens on Robinhood Chain are issued by Robinhood, not by Palantius; each carries its share's ticker (NVDA, TSLA, SPY and so on). Robinhood's terms apply to holding and redeeming them. Tokenized shares can trade while their underlying market is closed, and their price can jump when it reopens; a pool's bins absorb that jump.</p>
+
+      <h2 id="contracts">Network and contracts</h2>
+      <table id="net-table"><tbody>
+        <tr><td>Network</td><td>Robinhood Chain, chain id 4663</td></tr>
+        <tr><td>Gas</td><td>ETH</td></tr>
+        <tr><td>Public RPC</td><td class="m">https://rpc.mainnet.chain.robinhood.com</td></tr>
+        <tr><td>Explorer</td><td class="m"><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">robinhoodchain.blockscout.com</a></td></tr>
+        <tr><td>Quote assets</td><td>USDG (Global Dollar) and ETH (held as WETH)</td></tr>
+      </tbody></table>
+      <p id="ct-note">The contract addresses are posted here at launch. Anything announced elsewhere first is not Palantius.</p>
+      <table id="ct-table" hidden><thead><tr><th>Contract</th><th>Address on Robinhood Chain (4663)</th></tr></thead><tbody></tbody></table>
+
+      <h2 id="lb">Built on Liquidity Book</h2>
+      <p>Palantius's contracts are a fork of <a href="https://github.com/lfj-gg/joe-v2" target="_blank" rel="noopener">Liquidity Book v2.2</a> by LFJ, used under its MIT license. The pool, router, quoter and factory logic is Liquidity Book's. Palantius's changes: a 5% protocol share on every preset, every bin step open to anyone, two added bin steps (80 and 125), the name of the bin token, and a read-only lens contract the app uses to read pools, bins and positions in one call.</p>
+
+      <h2 id="risks">Risks</h2>
+      <ul>
+        <li><b>Smart contracts.</b> Liquidity Book's code has been audited for LFJ; Palantius's own changes and lens have not been audited separately. Use amounts you can afford to lose.</li>
+        <li><b>Price moves.</b> As the price crosses your bins, your liquidity converts from one token to the other. You can end up holding more of the token that fell.</li>
+        <li><b>Out of range.</b> A position outside the price earns nothing.</li>
+        <li><b>Stock tokens.</b> Their value depends on their issuer and on markets that close, open and gap.</li>
+        <li><b>No advice.</b> Nothing here is financial advice. Palantius is software; you control your own wallet and transactions.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+<!--@foot-->
+<script type="module" src="/js/docs.js"></script>
+</body>
+</html>

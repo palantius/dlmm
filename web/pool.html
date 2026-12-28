@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- built from pages/pool.html by tools/build-pages.mjs: edit that file, not this one -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e6">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://palantius.app/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/pal.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/hero.css">
+<link rel="stylesheet" href="/css/glint.css">
+<link rel="stylesheet" href="/css/intro.css">
+<script src="/js/boot.js"></script>
+<link rel="stylesheet" href="/css/pool.css">
+<title>Pool | Palantius</title>
+<meta name="description" content="A Palantius DLMM pool on Robinhood Chain: price, liquidity by bin, add liquidity as Spot, Curve or Bid-Ask over a range, withdraw all or part of it, and swap.">
+<meta property="og:title" content="A Palantius pool on Robinhood Chain">
+</head>
+<body class="app">
+<div class="pillars" aria-hidden="true"><div class="pil pil-l"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div><div class="pil pil-r"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div></div>
+<header class="atop">
+  <div class="wrap atop-in">
+    <a class="brand" href="/" aria-label="Palantius home"><img src="/brand/sun-96.webp" alt="" width="26" height="26"><span>Palantius</span></a>
+    <nav class="anav" aria-label="App">
+      <a href="/app" aria-current="page">Pools</a>
+      <a href="/terminal">Terminal</a>
+      <a href="/create">Create</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/pnl">PnL</a>
+      <a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a>
+      <a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a>
+      <div class="anav-more" data-more>
+        <button class="anav-mb" type="button" aria-expanded="false" aria-controls="anav-dd">More<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="anav-dd" id="anav-dd">
+          <a href="/dashboard"><b>Dashboard</b><span>The whole market at a glance</span></a>
+          <a href="/pro"><b>DLMM PRO guide</b><span>Every part of the pool view</span></a>
+          <a href="/docs"><b>Docs</b><span>How Palantius works</span></a>
+          <a href="/mcp"><b>MCP for agents</b><span>Read-only tools for AI agents</span></a>
+          <a href="/verify"><b>Verification</b><span>The bin math, put to proof</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="aright">
+      <a class="btn btn-fire btn-sm buy-btn" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy<span> $PALANTIUS</span></a>
+      <a class="tg-pill" data-tg aria-label="Trade with TG bot: Palantius on Telegram"><span class="tg-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.5-1.5ZM8.4 13.5l10.2-6.4c.5-.3.9-.1.5.2l-8.7 7.9-.3 3.6-1.7-5.3Z"/></svg></span><span class="tg-l"><span class="tg-w">Trade with </span>TG bot</span></a>
+      <a class="x-link gh-link" data-gh aria-label="Palantius on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a class="x-link" data-x aria-label="Palantius on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.1 14.47Z"/></svg></a>
+      <button class="btn btn-fire btn-sm wallet-btn" id="wallet-btn" type="button"><span class="wl">Connect wallet</span></button>
+    </div>
+  </div>
+  <nav class="anav-m" aria-label="App"><a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a><a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a><a href="/app" aria-current="page">Pools</a><a href="/terminal">Terminal</a><a href="/create">Create</a><a href="/portfolio">Portfolio</a><a href="/pnl">PnL cards</a><a href="/pro">PRO guide</a><a href="/docs">Docs</a><a href="/mcp">MCP</a><a href="/verify">Verification</a></nav>
+</header>
+<main class="app-main wrap pt-main">
+  <div class="pt-top">
+    <p class="pt-prod"><img src="/brand/sun-96.webp" alt="" width="20" height="20"><span>DLMM</span><b class="pt-badge">PRO</b></p>
+    <a class="back" href="/app">&larr; All pools</a>
+  </div>
+  <div id="pool-root"><div class="panel empty"><span class="skel"></span></div></div>
+  <template id="pool-tpl">
+    <div class="pt-grid">
+
+      <!-- left: the pool -->
+      <aside class="panel pt-info" aria-label="Pool">
+        <div class="pt-pair">
+          <span id="pp-pair"></span>
+          <div class="pt-pair-t"><h1 id="pp-name"></h1><div class="chips" id="pp-chips"></div></div>
+          <button class="pt-switch" id="pp-switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pp-pairs" aria-label="Switch pool" title="Switch pool"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m7 10 5-5 5 5M7 14l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pt-pairs" id="pp-pairs" hidden></div>
+        </div>
+        <div class="pt-price">
+          <span class="pt-k">Pool price</span>
+          <b id="pp-price"></b>
+          <small id="pp-price-l"></small>
+        </div>
+        <div class="pt-res" id="pp-res"></div>
+        <section class="pt-dist" aria-label="Liquidity distribution">
+          <div class="pt-h"><h2>Liquidity distribution</h2><span class="pt-lg"><span class="lg y"><i></i><span id="lg-y"></span></span><span class="lg x"><i></i><span id="lg-x"></span></span></span></div>
+          <div class="pt-mini-w"><div class="bins pt-mini" id="pp-bins" aria-hidden="true"></div><span class="pt-tag" id="pp-tag">Pool price</span></div>
+          <div class="axis"><span id="ax-min"></span><span id="ax-max"></span></div>
+        </section>
+        <dl class="pt-params" id="pp-params"></dl>
+        <!-- Stock Token pools: Locksley's checks, from OffRouter's Locksley tools (js/pool.js locksley, api/locksley.js) -->
+        <section class="pt-lock" id="pp-lock" aria-label="Locksley check" hidden></section>
+      </aside>
+
+      <!-- center: price, positions, history -->
+      <section class="panel pt-chart" aria-label="Price">
+        <div class="pt-chart-h">
+          <div><h2>Price</h2><small id="pc-sub"></small></div>
+          <div class="pt-chart-tools">
+            <span class="seg pt-tf" role="group" aria-label="Time window"><button type="button" data-tf="1d" aria-pressed="false">24H</button><button type="button" data-tf="7d" aria-pressed="true">7D</button><button type="button" data-tf="30d" aria-pressed="false">30D</button></span>
+            <button class="pt-addlink" id="pc-add" type="button"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add liquidity</button>
+          </div>
+        </div>
+        <div class="pt-plot" id="pc-plot"></div>
+        <div class="pt-chart-f">
+          <span class="pt-key"><i class="k-line"></i>Swap price</span>
+          <span class="pt-key"><i class="k-band"></i><span id="pc-band-l">New range</span></span>
+          <span class="pt-key" id="pc-held-k" hidden><i class="k-held"></i>Your bins</span>
+          <span class="pt-note" id="pc-note"></span>
+        </div>
+      </section>
+
+      <section class="panel pt-pos" aria-label="Your liquidity">
+        <div class="tabs pt-ptabs" role="tablist" aria-label="Your liquidity">
+          <button type="button" role="tab" id="pt-t-pos" data-ptab="pos" aria-selected="true" aria-controls="pt-pos-b">Positions</button>
+          <button type="button" role="tab" id="pt-t-hist" data-ptab="hist" aria-selected="false" aria-controls="pt-hist-b">History</button>
+        </div>
+        <div id="pt-pos-b" role="tabpanel" aria-labelledby="pt-t-pos"></div>
+        <div id="pt-hist-b" role="tabpanel" aria-labelledby="pt-t-hist" hidden></div>
+      </section>
+
+      <!-- one column (phones): the reserves and the fee table move here from the left column (js/pool.js placeDetails) -->
+      <section class="panel pt-more" id="pt-more" aria-label="Pool details" hidden><h2>Pool details</h2></section>
+
+      <!-- right: add, withdraw, swap -->
+      <aside class="panel pt-act" id="pt-act" aria-label="Pool actions">
+        <div class="seg pt-tabs" role="tablist" aria-label="Pool actions">
+          <button type="button" role="tab" id="pt-t-add" data-tab="add" aria-selected="true" aria-controls="pt-b-add">Add</button>
+          <button type="button" role="tab" id="pt-t-wd" data-tab="wd" aria-selected="false" aria-controls="pt-b-wd">Withdraw</button>
+          <button type="button" role="tab" id="pt-t-swap" data-tab="swap" aria-selected="false" aria-controls="pt-b-swap">Swap</button>
+        </div>
+
+        <div class="tab-body" id="pt-b-add" data-body="add" role="tabpanel" aria-labelledby="pt-t-add">
+          <div class="pt-amt" id="am-x">
+            <div class="pt-amt-h"><span id="ax-l"></span><span class="pt-bal" id="ax-bal"></span></div>
+            <label class="pt-field"><input id="ax" inputmode="decimal" placeholder="0.0" autocomplete="off" aria-labelledby="ax-l"><span class="tk" id="ax-t"></span></label>
+            <div class="pt-amt-f"><span class="pt-note" id="ax-note"></span><span class="pt-pcts" data-for="x"><button type="button" data-p="25">25%</button><button type="button" data-p="50">50%</button><button type="button" data-p="100">Max</button></span></div>
+          </div>
+          <div class="pt-amt" id="am-y">
+            <div class="pt-amt-h"><span id="ay-l"></span><span class="pt-bal" id="ay-bal"></span></div>
+            <label class="pt-field"><input id="ay" inputmode="decimal" placeholder="0.0" autocomplete="off" aria-labelledby="ay-l"><span class="tk" id="ay-t"></span></label>
+            <div class="pt-amt-f"><span class="pt-note" id="ay-note"></span><span class="pt-pcts" data-for="y"><button type="button" data-p="25">25%</button><button type="button" data-p="50">50%</button><button type="button" data-p="100">Max</button></span></div>
+          </div>
+          <button class="pt-auto" id="auto" type="button" role="switch" aria-checked="true"><span class="sw" aria-hidden="true"></span><span><b>Auto-fill</b><small id="auto-note">Type one amount, the other follows the shape</small></span></button>
+
+          <p class="pt-lbl"><span>Strategy</span><span id="st-note"></span></p>
+          <div class="pt-strat" role="radiogroup" aria-label="Strategy">
+            <button type="button" role="radio" data-s="spot" aria-checked="true"><svg viewBox="0 0 40 22" aria-hidden="true"><g fill="currentColor"><rect x="2" y="8" width="5" height="12" rx="1.2"/><rect x="9" y="8" width="5" height="12" rx="1.2"/><rect x="16" y="8" width="5" height="12" rx="1.2"/><rect x="23" y="8" width="5" height="12" rx="1.2"/><rect x="30" y="8" width="5" height="12" rx="1.2"/></g></svg><span>Spot</span></button>
+            <button type="button" role="radio" data-s="curve" aria-checked="false"><svg viewBox="0 0 40 22" aria-hidden="true"><g fill="currentColor"><rect x="2" y="16" width="5" height="4" rx="1.2"/><rect x="9" y="10" width="5" height="10" rx="1.2"/><rect x="16" y="3" width="5" height="17" rx="1.2"/><rect x="23" y="10" width="5" height="10" rx="1.2"/><rect x="30" y="16" width="5" height="4" rx="1.2"/></g></svg><span>Curve</span></button>
+            <button type="button" role="radio" data-s="bidask" aria-checked="false"><svg viewBox="0 0 40 22" aria-hidden="true"><g fill="currentColor"><rect x="2" y="3" width="5" height="17" rx="1.2"/><rect x="9" y="10" width="5" height="10" rx="1.2"/><rect x="16" y="16" width="5" height="4" rx="1.2"/><rect x="23" y="10" width="5" height="10" rx="1.2"/><rect x="30" y="3" width="5" height="17" rx="1.2"/></g></svg><span>Bid-Ask</span></button>
+          </div>
+
+          <p class="pt-lbl"><span>Price range</span><span id="rg-l"></span></p>
+          <div class="pt-grid-w">
+            <div class="pt-dots" id="ad-dots" aria-hidden="true"></div>
+            <p class="pt-dots-f" id="ad-dots-f"></p>
+          </div>
+          <div class="pt-range" id="ad-range"></div>
+          <div class="pt-mm">
+            <label class="pt-mmf"><span>Min price</span><input id="mm-min" inputmode="decimal" autocomplete="off" aria-describedby="mm-min-p"><small id="mm-min-p"></small></label>
+            <label class="pt-mmf"><span>Max price</span><input id="mm-max" inputmode="decimal" autocomplete="off" aria-describedby="mm-max-p"><small id="mm-max-p"></small></label>
+          </div>
+          <p class="pt-sum" id="ad-sum"></p>
+          <button class="btn btn-fire big-btn" id="add-btn" type="button">Add liquidity</button>
+          <p class="status" id="add-st" role="status"></p>
+        </div>
+
+        <div class="tab-body" id="pt-b-wd" data-body="wd" role="tabpanel" aria-labelledby="pt-t-wd" hidden>
+          <div id="wd-empty" class="pt-empty" hidden></div>
+          <div id="wd-main">
+            <p class="pt-lbl"><span>Your bins</span><span id="wd-l"></span></p>
+            <div class="pt-grid-w">
+              <div class="pt-dots" id="wd-dots" aria-hidden="true"></div>
+              <p class="pt-dots-f" id="wd-dots-f"></p>
+            </div>
+            <div class="pt-range" id="wd-range"></div>
+            <div class="seg pt-side" role="radiogroup" aria-label="Which bins">
+              <button type="button" role="radio" data-side="both" aria-checked="true">Both</button>
+              <button type="button" role="radio" data-side="x" aria-checked="false"><span id="wd-x-l"></span></button>
+              <button type="button" role="radio" data-side="y" aria-checked="false"><span id="wd-y-l"></span></button>
+            </div>
+            <p class="pt-lbl"><span>Amount</span><span id="wd-pct-l">100% of the selected bins</span></p>
+            <div class="pt-pct4" role="radiogroup" aria-label="Share to withdraw"><button type="button" role="radio" data-v="25" aria-checked="false">25%</button><button type="button" role="radio" data-v="50" aria-checked="false">50%</button><button type="button" role="radio" data-v="75" aria-checked="false">75%</button><button type="button" role="radio" data-v="100" aria-checked="true">100%</button></div>
+            <div class="quote pt-get" id="wd-sum"></div>
+            <button class="btn btn-fire big-btn" id="wd-btn" type="button">Withdraw</button>
+            <p class="status" id="wd-st" role="status"></p>
+          </div>
+        </div>
+
+        <div class="tab-body" id="pt-b-swap" data-body="swap" role="tabpanel" aria-labelledby="pt-t-swap" hidden>
+          <div class="pt-amt">
+            <div class="pt-amt-h"><span>You pay</span><span class="pt-bal" id="si-bal"></span></div>
+            <label class="pt-field"><input id="si" inputmode="decimal" placeholder="0.0" autocomplete="off" aria-label="Amount to pay"><span class="tk" id="si-t"></span></label>
+            <div class="pt-amt-f"><span class="pt-note" id="si-note"></span><span class="pt-pcts" data-for="si"><button type="button" data-p="25">25%</button><button type="button" data-p="50">50%</button><button type="button" data-p="100">Max</button></span></div>
+          </div>
+          <button class="flip pt-flip" id="flip" type="button" aria-label="Swap direction"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v14m0 0-4-4m4 4 4-4M17 20V6m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pt-amt">
+            <div class="pt-amt-h"><span>You receive</span><span class="pt-bal" id="so-bal"></span></div>
+            <label class="pt-field"><input id="so" placeholder="0.0" readonly tabindex="-1" aria-label="Amount you receive"><span class="tk" id="so-t"></span></label>
+          </div>
+          <div class="quote" id="sw-q" hidden>
+            <div><span>Rate</span><b id="q-rate"></b></div>
+            <div><span>Fee</span><b id="q-fee"></b></div>
+            <div><span>Price impact</span><b id="q-imp"></b></div>
+            <div><span>Minimum received</span><b id="q-min"></b></div>
+          </div>
+          <button class="btn btn-fire big-btn" id="sw-btn" type="button">Swap</button>
+          <p class="status" id="sw-st" role="status"></p>
+        </div>
+
+        <div class="pt-slip"><span>Slippage</span><span class="slip" id="slip"><button type="button" data-v="10" aria-pressed="false">0.1%</button><button type="button" data-v="50" aria-pressed="true">0.5%</button><button type="button" data-v="100" aria-pressed="false">1%</button></span></div>
+      </aside>
+    </div>
+  </template>
+</main>
+<footer class="afoot">
+  <div class="wrap afoot-in">
+    <div class="l"><img src="/brand/sun-96.webp" alt="" width="20" height="20"><b>Palantius</b><span class="mono dim">The DLMM for Robinhood Chain</span></div>
+    <div class="ca ca-foot"><span class="ca-l">CA</span><code class="ca-a">0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92</code><button class="ca-c" type="button" data-ca="0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" aria-label="Copy the PALANTIUS contract address">Copy</button><a class="ca-b" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy</a></div>
+    <nav aria-label="Footer">
+      <a class="chain-plate sm" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" aria-label="Built for Robinhood Chain, opens its explorer"><span class="ep-well"><img src="/img/logos/robinhood-chain.svg" alt="" width="16" height="16"></span><span class="ep-name">Robinhood Chain</span></a>
+      <a href="/docs">Docs</a>
+      <a href="/verify">Verification</a>
+      <a href="/mcp">MCP</a>
+      <a href="/agentic">Agentic</a>
+      <a href="/forum">Forum</a>
+      <a data-x>X</a>
+      <a data-gh>GitHub</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <span class="mono dim">&copy; 2026 Palantius</span>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/js/pool.js"></script>
+</body>
+</html>

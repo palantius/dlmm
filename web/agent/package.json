@@ -1,0 +1,17 @@
+{
+  "name": "palantius-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference agent for Agentic DLMM on Palantius (Robinhood Chain): plans through Palantius's MCP server, checks them against your rules locally, dry run unless --send.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "once": "node palantius-agent.mjs --rules rules.json --once",
+    "start": "node palantius-agent.mjs --rules rules.json",
+    "test": "node --test palantius-agent.test.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}

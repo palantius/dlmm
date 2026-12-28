@@ -1,0 +1,18 @@
+# served from web/ as static files plus api/: everything that only builds, tests or runs elsewhere stays out
+tools/
+pages/
+partials/
+*.md
+!agent/README.md
+.env
+.env.*
+js/dlmm/test/
+data/deployments.rehearsal.json
+data/deployments.fork.json
+bot/
+.dockerignore
+agent/node_modules/
+agent/examples/fork-run.mjs
+agent/rules.json
+agent/*.state.json
+node_modules/

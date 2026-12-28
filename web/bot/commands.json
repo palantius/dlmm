@@ -1,0 +1,84 @@
+{
+  "private": [
+    {
+      "command": "start",
+      "description": "Your wallet and the menu"
+    },
+    {
+      "command": "swap",
+      "description": "Swap tokens: /swap 0.1 ETH USDG"
+    },
+    {
+      "command": "add",
+      "description": "Add liquidity in a Spot, Curve or Bid-Ask shape"
+    },
+    {
+      "command": "remove",
+      "description": "Remove 25, 50 or 100% of a position"
+    },
+    {
+      "command": "positions",
+      "description": "Your ranges, amounts and value"
+    },
+    {
+      "command": "pools",
+      "description": "The biggest and newest pools"
+    },
+    {
+      "command": "pool",
+      "description": "A pool card: /pool NVDA/USDG"
+    },
+    {
+      "command": "create",
+      "description": "Open a new pool"
+    },
+    {
+      "command": "wallet",
+      "description": "ETH and token balances"
+    },
+    {
+      "command": "alerts",
+      "description": "A message when a position leaves its range"
+    },
+    {
+      "command": "agent",
+      "description": "Rules for an agent that re-centers a position that leaves its range"
+    },
+    {
+      "command": "withdraw",
+      "description": "Send ETH or tokens out"
+    },
+    {
+      "command": "export",
+      "description": "Show your wallet key"
+    },
+    {
+      "command": "slippage",
+      "description": "Set your slippage in percent"
+    },
+    {
+      "command": "cancel",
+      "description": "Stop the current step"
+    },
+    {
+      "command": "help",
+      "description": "Every command"
+    }
+  ],
+  "groups": [
+    {
+      "command": "pools",
+      "description": "The biggest and newest Palantius pools"
+    },
+    {
+      "command": "pool",
+      "description": "A pool card: /pool NVDA/USDG"
+    },
+    {
+      "command": "help",
+      "description": "What the bot does here"
+    }
+  ],
+  "description": "Palantius is a bin-based DEX (DLMM) on Robinhood Chain. This bot swaps, adds liquidity in a Spot, Curve or Bid-Ask shape, removes it, opens new pools and tells you when a position leaves its price range. With /agent it puts a position that left its range back around the price, within rules you set.\n\nTap Start for your bot wallet, send it ETH on Robinhood Chain, then trade. This bot holds your wallet key; /export shows it. For now one swap or deposit is capped at 1 ETH. No bot fee.\n\nhttps://palantius.app",
+  "short_description": "Swap and add liquidity on Palantius, the bin-based DEX on Robinhood Chain, from Telegram. palantius.app"
+}

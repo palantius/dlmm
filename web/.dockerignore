@@ -1,0 +1,18 @@
+# Only for the Palantius bot image (bot/Dockerfile, built from the site root): everything is left out except the
+# files the bot needs.
+*
+!package.json
+!bot/package.json
+!bot/package-lock.json
+!bot/*.mjs
+!bot/commands.json
+!bot/assets/start.mp4
+!bot/assets/start-thumb.jpg
+!bot/assets/fonts/*.ttf
+!bot/assets/art/*.jpg
+!img/tok/*
+!js/dlmm/*.js
+!js/tokens.js
+!js/forum-msg.js
+!data/deployments.json
+!data/price-paths.json

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Create a pool | Palantius</title>
+<meta name="description" content="Open a Palantius DLMM pool on Robinhood Chain for any token: pick the quote asset, the bin step and the starting price.">
+<meta property="og:title" content="Create a Palantius pool">
+</head>
+<body class="app">
+<!--@top:create-->
+<main class="app-main wrap">
+  <section class="app-hero">
+    <div>
+      <h1>Create a pool</h1>
+      <p>Open a pool for any Robinhood Chain token. Anyone can do it, once per token, quote asset and bin step. Then add the first liquidity.</p>
+    </div>
+  </section>
+  <p class="note" id="pre-note" hidden><i class="dot"></i><span><b>The Palantius contracts are not live on Robinhood Chain yet.</b> You can set a pool up here and see its numbers; the Create button switches on the moment they are.</span></p>
+  <div class="create-grid">
+    <section class="panel create-form">
+      <p class="lbl">Token</p>
+      <div class="picker" id="pick-x">
+        <button class="pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="x-cur">Choose a token</span><span class="caret">&#9662;</span></button>
+        <div class="pick-list" hidden><input type="search" placeholder="Search, or paste a token address" aria-label="Search tokens" autocomplete="off"><div class="pl-items" role="listbox"></div></div>
+      </div>
+      <p class="lbl">Priced in</p>
+      <div class="seg qseg" id="quote-seg" role="group" aria-label="Quote asset"></div>
+      <p class="lbl"><span>Bin step</span><span>the price gap between neighbouring bins</span></p>
+      <div class="steps-grid" id="steps"></div>
+      <p class="lbl"><span>Starting price</span><span id="px-l"></span></p>
+      <label class="field"><input id="px" inputmode="decimal" placeholder="0.0" autocomplete="off"><span class="tk" id="px-t"></span></label>
+      <p class="sub"><span id="px-note">The pool opens at the bin nearest this price.</span><span></span></p>
+      <div class="ref" id="ref" hidden>
+        <p class="ref-line"><span id="ref-txt"></span><button type="button" id="ref-use" hidden>Use it</button></p>
+        <p class="ref-warn" id="ref-warn" hidden></p>
+        <label class="ref-ack" id="ref-ack" hidden><input type="checkbox" id="ref-ok"><span id="ref-ack-t"></span></label>
+      </div>
+      <button class="btn btn-fire big-btn" id="create-btn" type="button">Create pool</button>
+      <p class="status" id="cr-st" role="status"></p>
+    </section>
+    <aside class="panel create-side">
+      <h2>Your pool</h2>
+      <div class="quote" style="margin:0">
+        <div><span>Pair</span><b id="sm-pair">-</b></div>
+        <div><span>Bin step</span><b id="sm-step">-</b></div>
+        <div><span>Base fee</span><b id="sm-fee">-</b></div>
+        <div><span>Opening bin</span><b id="sm-id">-</b></div>
+        <div><span>Opening price</span><b id="sm-px">-</b></div>
+        <div><span>Next bins</span><b id="sm-next">-</b></div>
+      </div>
+      <p>Tight bin steps suit steady pairs and earn on small moves; wide ones suit fast movers. Stock tokens usually sit well at 5 to 25.</p>
+      <p>Creating a pool does not add liquidity. Open the pool afterwards to add the first liquidity in your own shape.</p>
+    </aside>
+  </div>
+</main>
+<!--@foot-->
+<script type="module" src="/js/create.js"></script>
+</body>
+</html>

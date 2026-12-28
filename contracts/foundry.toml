@@ -1,0 +1,26 @@
+[profile.default]
+src = 'src'
+out = 'out'
+libs = ['lib']
+solc_version = "0.8.20"
+evm_version = 'paris'
+optimizer = true
+optimizer_runs = 800
+# the upstream library tests expect reverts from internal calls, which Foundry 1.x gates behind this flag
+allow_internal_expect_revert = true
+# the 65,535-sample oracle tests need more than the default simulated block
+gas_limit = "9223372036854775807"
+fs_permissions = [{ access = "read", path = "./" }, { access = "read-write", path = "./deployments" }]
+
+# real tokens on a fork of Robinhood Chain; ffi runs the site's own js/dlmm/strategy.js
+[profile.fork]
+test = "test-fork"
+ffi = true
+
+[fuzz]
+runs = 1024
+
+[rpc_endpoints]
+robinhood = "https://robinhood.drpc.org"
+robinhood_testnet = "https://robinhood-testnet.drpc.org"
+avalanche = "https://api.avax.network/ext/bc/C/rpc"

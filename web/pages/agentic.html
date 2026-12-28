@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Agentic DLMM: an agent places and re-places your liquidity inside your rules | Palantius</title>
+<meta name="description" content="An AI agent reads Palantius pools through the MCP server, places liquidity in the bins in Spot, Curve or Bid-Ask, and places it again when the active bin walks out of the range. Inside rules you set first: which pools, how much, how wide, how often.">
+<meta property="og:title" content="Agentic DLMM on Palantius">
+<meta property="og:description" content="An agent reads pools through Palantius's MCP, places liquidity in the bins and re-places it when the active bin leaves the range, inside your rules.">
+</head>
+<body class="app">
+<!--@top:agentic-->
+<main class="app-main wrap">
+  <article class="prose vfy mcp ag">
+    <p class="vfy-eyebrow mono"><i class="vfy-dot" aria-hidden="true"></i><span id="ag-phase">Agentic DLMM &middot; open to everyone</span></p>
+    <h1>An agent places your liquidity in the bins and moves it when the active bin moves</h1>
+    <p class="lead">An AI agent reads Palantius's pools through the MCP server. It picks a pool and a shape (Spot, Curve or Bid-Ask) and places liquidity in the bins. When the active bin walks out of the range, it pulls the liquidity and places it again around the new active bin. All of it inside rules you set first: which pools, how much, how wide, how often.</p>
+
+    <div class="vfy-facts" role="list">
+      <div class="vfy-fact" role="listitem"><span>Endpoint</span><b class="mono mcp-url">palantius.app/<wbr>api/mcp</b></div>
+      <div class="vfy-fact" role="listitem"><span>New tools</span><b>3</b></div>
+      <div class="vfy-fact" role="listitem"><span>Shapes</span><b>Spot, Curve, <span class="nw">Bid-Ask</span></b></div>
+      <div class="vfy-fact" role="listitem"><span>Keys on the server</span><b>None</b></div>
+    </div>
+    <p class="callout ag-beta">Agentic DLMM is <b>open to everyone</b>: <code>plan_position</code>, <code>plan_rebalance</code> and the bot's <code>/agent</code> work for any wallet, with no list to join and no token to hold.</p>
+
+    <h2 id="loop">The loop</h2>
+    <ol class="ag-loop">
+      <li><b>Read</b><span><code>get_position</code> reads the pool, the active bin and every bin your wallet holds in it.</span></li>
+      <li><b>Plan</b><span><code>plan_position</code> or <code>plan_rebalance</code> turns your rules into unsigned transactions: approve, remove, add.</span></li>
+      <li><b>Place</b><span>Your agent checks them against your rules, signs them with your key and sends them. The liquidity goes into the bins in your shape.</span></li>
+      <li><b>Watch</b><span>Every few minutes it asks again. While the active bin is inside your range, the answer is hold.</span></li>
+      <li><b>Re-place</b><span>When the active bin is out of the range by more than your trigger and your interval has passed, it removes all your bins in that pool and places what comes back around the new active bin.</span></li>
+    </ol>
+    <p>The server plans; it never signs. Signing happens where your key is: in your wallet, or in an agent you run on your own machine.</p>
+
+    <h2 id="rules">The four rules</h2>
+    <p>You write them before the agent does anything. Each pool can override the defaults.</p>
+    <div class="mcp-tools ag-rules">
+      <table>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Fields</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mt-n">Which pools</td><td class="mt-i" data-l="Fields"><code>pools</code></td><td>An allowlist of pair addresses, up to 20. Nothing is planned for any other pool.</td></tr>
+          <tr><td class="mt-n">How much</td><td class="mt-i" data-l="Fields"><code>maxAmountX</code>, <code>maxAmountY</code></td><td>The most of each token added to a pool in one place or re-place, in raw units. Anything above it that comes back from a removal stays in your wallet.</td></tr>
+          <tr><td class="mt-n">How wide</td><td class="mt-i" data-l="Fields"><code>strategy</code>, <code>binsLeft</code>, <code>binsRight</code></td><td>The shape (<code>spot</code>, <code>curve</code> or <code>bidask</code>) and how many bins below and above the active bin, 0 to 100 each.</td></tr>
+          <tr><td class="mt-n">How often</td><td class="mt-i" data-l="Fields"><code>trigger</code>, <code>minIntervalSec</code></td><td>Act only when the active bin is more than <code>trigger</code> bins out of the range, and at most once per <code>minIntervalSec</code> in each pool (default one hour, at least one minute).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two limits ride on every deposit: <code>slippageBps</code> sets the minimum amounts (default 0.5%) and <code>idSlippage</code> how far the active bin may move before the deposit is refused (default 5 bins). Each transaction carries a 20 minute deadline.</p>
+    <div class="ag-snip">
+      <button class="ag-copy" type="button" data-copy="snip-rules">Copy</button>
+      <pre id="snip-rules"><code>{
+  "defaults": {
+    "strategy": "curve",
+    "binsLeft": 10,
+    "binsRight": 10,
+    "trigger": 2,
+    "minIntervalSec": 3600
+  },
+  "pools": [
+    {
+      "pair": "0x99ad75d2fdaf8bb2dd032ed15f928c634ddb87a3",
+      "maxAmountX": "20000000000000000",
+      "maxAmountY": "30000000"
+    }
+  ]
+}</code></pre>
+    </div>
+    <p class="dim">The ETH/USDG pool, bin step 10. ETH has 18 decimals and USDG 6, so this budget is 0.02 ETH and 30 USDG.</p>
+
+    <h2 id="telegram">No code? Use the Telegram bot: /agent</h2>
+    <p>The <a href="https://t.me/palantius_bot" target="_blank" rel="noopener">Palantius bot</a> runs the same rules and the same plan for the liquidity in your bot wallet. Send <code>/agent</code> in a private chat and set the rules with buttons: the pools from the bot's list, the most it may add to each (never above the bot's cap of 1 ETH per deposit), Spot, Curve or Bid-Ask, 5, 10 or 20 bins each side or your own number from 0 to 100, and the min interval (at least 60 seconds, one hour by default). It acts when a position is out of range.</p>
+    <ul>
+      <li><b>Ask me</b>, the default: the bot sends you the plan with Confirm and Skip, and sends nothing until you confirm.</li>
+      <li><b>Auto</b>, after an opt-in screen: the bot signs with your bot wallet without asking each time, inside your rules, then sends you the transactions. After three failed actions in a row it goes back to Ask me and tells you.</li>
+    </ul>
+    <p><code>/agent status</code> shows your rules and last actions, and <code>/agent off</code> stops it any time. The bot holds the key of your bot wallet; <code>/export</code> shows it. Out of range earns nothing. Every action costs gas.</p>
+    <p><a class="btn btn-ghost" href="https://t.me/palantius_bot" target="_blank" rel="noopener">Open the bot in Telegram</a></p>
+
+    <h2 id="tools">MCP tools</h2>
+    <p>Three new tools sit next to the others on the same endpoint. None of them signs or sends anything.</p>
+    <div class="mcp-tools">
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Inputs</th><th scope="col">What it returns</th></tr></thead>
+        <tbody>
+          <tr class="ag-new"><td class="mono mt-n">get_position <span class="vpill run">new</span></td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code></td><td>Every bin a wallet holds in a pool with its share of the reserves, the active bin, the range, and whether the active bin is in it or how far out and on which side.</td></tr>
+          <tr class="ag-new"><td class="mono mt-n">plan_position <span class="vpill run">new</span></td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code>, <code>strategy</code>, <code>binsLeft</code>, <code>binsRight</code>, <code>amountX</code>, <code>amountY</code></td><td>A deposit in your shape around the active bin, amounts in whole tokens: the bins and what goes into each, and the unsigned transactions (approve if needed, then add).</td></tr>
+          <tr class="ag-new"><td class="mono mt-n">plan_rebalance <span class="vpill run">new</span></td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>owner</code>, <code>rules</code>, <code>lastActionAt</code></td><td>The decision for one pool under your rules: hold (with the reason), place or replace, and the unsigned transactions in order: approve, approveForAll, remove, add.</td></tr>
+          <tr><td class="mono mt-n">list_pools</td><td class="mt-i" data-l="Inputs">none</td><td>Every pool: tokens, bin step, active bin, reserves, the fee now, pair address.</td></tr>
+          <tr><td class="mono mt-n">get_pool</td><td class="mt-i" data-l="Inputs"><code>pair</code></td><td>One pool: active bin, fees, reserves and the liquidity in the bins around the active one.</td></tr>
+          <tr><td class="mono mt-n">quote_swap</td><td class="mt-i" data-l="Inputs"><code>pair</code>, <code>amount_in</code>, <code>token_in</code> or <code>swap_for_y</code></td><td>A read-only quote: amount out, fee, bins crossed and the quoter's best route.</td></tr>
+          <tr><td class="mono mt-n">get_verification</td><td class="mt-i" data-l="Inputs">none</td><td>The formal verification status with Aristotle.</td></tr>
+          <tr><td class="mono mt-n">palantius_info</td><td class="mt-i" data-l="Inputs">none</td><td>Chain id, explorer and contract addresses, links.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>An unsigned transaction is a target, calldata, an ETH value, chain id 4663 and a plain description. It does nothing until the owner of the wallet signs and sends it. The server holds no keys and sends nothing; see <a href="/mcp">MCP</a> for the other tools.</p>
+
+    <h3 id="example">Example</h3>
+    <pre><code>&gt; plan_rebalance { "pair": "ETH/USDG", "owner": "0x2649...9904", "rules": { ... }, "lastActionAt": ... }
+
+{
+  "decision": "replace",
+  "reason": "out of range by 8 bins (above the range, trigger 0): remove 9 bins and place ...",
+  "position": {
+    "activeId": "8368269", "inRange": false,
+    "range": { "lo": "8368253", "hi": "8368261", ... }, ...
+  },
+  "remove": { "bins": "9", "expectedX": "0", "expectedY": "59.410866", ... },
+  "add": { "strategy": "spot", "amountX": "0", "amountY": "30", ... },
+  "transactions": [
+    { "to": "0x5fc5...d168", "data": "0x095ea7b3...", "value": "0", "chainId": 4663,
+      "description": "Approve the Palantius router ... to spend exactly 30 USDG ..." },
+    { "to": "0x2cb4...c4b7", "data": "0x...", "value": "0", "chainId": 4663,
+      "description": "Let the Palantius router ... move your WETH/USDG pool shares ..." },
+    { "to": "0xc451...eba3", "data": "0x...", "value": "0", "chainId": 4663,
+      "description": "Remove all of your liquidity from 9 bins (8368253..8368261) ..." },
+    { "to": "0xc451...eba3", "data": "0x...", "value": "0", "chainId": 4663,
+      "description": "Add 0 ETH and 30 USDG as spot over 5 bins (8368265..8368269) ..." }
+  ]
+}</code></pre>
+    <p class="dim">Shortened, from the reference agent's run on a local fork of Robinhood Chain (<a href="/agent/examples/fork-run.log"><code>agent/examples/fork-run.log</code></a>). Nothing in that run was sent to Robinhood Chain.</p>
+
+    <h2 id="connect">Connect an agent</h2>
+    <p>Any client that speaks the Model Context Protocol can use the tools. No headers, no token.</p>
+    <h3>Claude Code</h3>
+    <div class="ag-snip">
+      <button class="ag-copy" type="button" data-copy="snip-cc">Copy</button>
+      <pre class="wrap" id="snip-cc"><code>claude mcp add --transport http palantius https://palantius.app/api/mcp</code></pre>
+    </div>
+    <h3>Cursor and other clients</h3>
+    <div class="ag-snip">
+      <button class="ag-copy" type="button" data-copy="snip-json">Copy</button>
+      <pre id="snip-json"><code>{
+  "mcpServers": {
+    "palantius": {
+      "url": "https://palantius.app/api/mcp"
+    }
+  }
+}</code></pre>
+    </div>
+    <p>Then ask, for example: "Using Palantius, show my position in ETH/USDG for 0x... and plan a rebalance with these rules." The agent gets back the plan and the unsigned transactions; your wallet decides whether to sign them.</p>
+
+    <h2 id="agent">The reference agent</h2>
+    <p>A small Node.js program (Node 20 or later) that runs the loop on your machine. Get it straight from this site at <a href="/agent/README.md"><code>palantius.app/agent/</code></a>. The folder stands on its own: <code>lib/dlmm/</code> is the same code the MCP server plans with.</p>
+    <ul>
+      <li>It loads your rules file and, every few minutes (or once with <code>--once</code>), calls <code>plan_rebalance</code> for each pool in it.</li>
+      <li>It checks every plan again on your machine before anything is signed: the pool is on your list, your interval has passed, the pair is a Palantius pair on chain, each call is an approve, approveForAll, remove or add to the pool's tokens, the pair or the Palantius router, everything pays out to your own address, and the deposit stays inside your budget, your width and your slippage. A plan that fails any check is refused and logged.</li>
+      <li>By default it is a dry run: it prints the transactions it would send. With <code>--send</code> it signs them with the key in your <code>PRIVATE_KEY</code> environment variable, sends them in order and waits for each receipt.</li>
+      <li>Your key and your rules stay on your machine. The key is never logged, written or sent; the MCP server only sees your wallet address, the pool and your rules.</li>
+      <li>It prints one JSON line per event and keeps the time of its last action per pool in a small state file.</li>
+    </ul>
+    <div class="ag-snip">
+      <button class="ag-copy" type="button" data-copy="snip-agent">Copy</button>
+      <pre id="snip-agent"><code>mkdir palantius-agent &amp;&amp; cd palantius-agent
+for f in palantius-agent.mjs palantius-agent.test.mjs package.json package-lock.json rules.example.json README.md \
+         lib/dlmm/abi.js lib/dlmm/agent.js lib/dlmm/calls.js lib/dlmm/index.js lib/dlmm/math.js lib/dlmm/strategy.js; do
+  curl -fsS --create-dirs -o "$f" "https://palantius.app/agent/$f"
+done
+npm ci &amp;&amp; npm test
+cp rules.example.json rules.json
+
+# dry run: prints the plan and the transactions, sends nothing
+node palantius-agent.mjs --rules rules.json --owner 0xYourWallet --once
+
+# sign and send with your own key, every 10 minutes
+PRIVATE_KEY=0x... node palantius-agent.mjs --rules rules.json --send --every 600</code></pre>
+    </div>
+    <p>It was run in <code>--send</code> mode against a local fork of Robinhood Chain with a throwaway key: a dry run, a place, a market move, a re-place and a hold. The full log is <a href="/agent/examples/fork-run.log"><code>agent/examples/fork-run.log</code></a>.</p>
+
+    <h2 id="risks">Know this first</h2>
+    <div class="callout">
+      <ul class="ag-risks">
+        <li><b>Out of range earns nothing.</b> Liquidity outside the active bin earns no fees. With a trigger or an interval, it can sit out of range for a while before the agent acts.</li>
+        <li><b>When the active bin moves, your liquidity changes from one token to the other.</b> As the active bin crosses your bins, they change into the other token. Once the active bin has left your range, every bin you hold is one token only, so a re-place puts that one token back on one side of the active bin. It does not swap it back.</li>
+        <li><b>Every action costs gas.</b> A re-place is up to four transactions. Narrow ranges and short intervals act more often.</li>
+        <li><b>A re-place is several transactions.</b> If the removal lands and the deposit does not, your tokens wait in your wallet until a later pass places them again.</li>
+        <li><b>Software has bugs.</b> The agent, the server and the contracts are software. Start with a dry run and a small budget.</li>
+        <li><b>Not advice.</b> Nothing here is financial advice. You choose the pools, the amounts and the rules, and you hold your key.</li>
+      </ul>
+    </div>
+
+    <h2 id="more">More</h2>
+    <p>All MCP tools and setup: <a href="/mcp">MCP</a>. Contracts and addresses: <a href="/docs">Docs</a>. Add liquidity by hand: <a href="/app">Pools</a>.</p>
+  </article>
+</main>
+<!--@foot-->
+<script type="module" src="/js/agentic.js"></script>
+</body>
+</html>

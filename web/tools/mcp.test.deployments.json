@@ -1,0 +1,12 @@
+{
+  "launched": true,
+  "chainId": 4663,
+  "note": "made-up addresses for tools/mcp.test.mjs",
+  "factory": "0x0060a3472fb6fa24df0fd542c55e1713db1ab333",
+  "pairImplementation": "0xcde90fc1e9377a78c471d04b23c8cf900f07bd47",
+  "router": "0x029fd0a3b8982365a789629f72315e1adfd1ade6",
+  "quoter": "0xa32e18c39500180364cfc63a4ec64aec31ba6d37",
+  "lens": "0x0d14d92af71f07879bdb84e24b28e1cdadf5277d",
+  "wnative": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+  "multicall3": "0xcA11bde05977b3631167028862bE2a173976CA11"
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- built from pages/docs.html by tools/build-pages.mjs: edit that file, not this one -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e6">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://palantius.app/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/pal.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/hero.css">
+<link rel="stylesheet" href="/css/glint.css">
+<link rel="stylesheet" href="/css/intro.css">
+<script src="/js/boot.js"></script>
+<title>Docs | Palantius</title>
+<meta name="description" content="How Palantius works: price bins, liquidity shapes, dynamic fees, creating pools, the contracts on Robinhood Chain and the risks.">
+<meta property="og:title" content="Palantius docs">
+</head>
+<body class="app">
+<div class="pillars" aria-hidden="true"><div class="pil pil-l"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div><div class="pil pil-r"><div class="pil-in"><img src="/img/hero/pillar-560.webp" srcset="/img/hero/pillar-300.webp 300w, /img/hero/pillar-560.webp 560w" sizes="27vh" alt="" width="560" height="2460"></div></div></div>
+<header class="atop">
+  <div class="wrap atop-in">
+    <a class="brand" href="/" aria-label="Palantius home"><img src="/brand/sun-96.webp" alt="" width="26" height="26"><span>Palantius</span></a>
+    <nav class="anav" aria-label="App">
+      <a href="/app">Pools</a>
+      <a href="/terminal">Terminal</a>
+      <a href="/create">Create</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/pnl">PnL</a>
+      <a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a>
+      <a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a>
+      <div class="anav-more" data-more>
+        <button class="anav-mb" type="button" aria-expanded="false" aria-controls="anav-dd">More<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="anav-dd" id="anav-dd">
+          <a href="/dashboard"><b>Dashboard</b><span>The whole market at a glance</span></a>
+          <a href="/pro"><b>DLMM PRO guide</b><span>Every part of the pool view</span></a>
+          <a href="/docs" aria-current="page"><b>Docs</b><span>How Palantius works</span></a>
+          <a href="/mcp"><b>MCP for agents</b><span>Read-only tools for AI agents</span></a>
+          <a href="/verify"><b>Verification</b><span>The bin math, put to proof</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="aright">
+      <a class="btn btn-fire btn-sm buy-btn" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy<span> $PALANTIUS</span></a>
+      <a class="tg-pill" data-tg aria-label="Trade with TG bot: Palantius on Telegram"><span class="tg-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.5-1.5ZM8.4 13.5l10.2-6.4c.5-.3.9-.1.5.2l-8.7 7.9-.3 3.6-1.7-5.3Z"/></svg></span><span class="tg-l"><span class="tg-w">Trade with </span>TG bot</span></a>
+      <a class="x-link gh-link" data-gh aria-label="Palantius on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a class="x-link" data-x aria-label="Palantius on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.1 14.47Z"/></svg></a>
+      <button class="btn btn-fire btn-sm wallet-btn" id="wallet-btn" type="button"><span class="wl">Connect wallet</span></button>
+    </div>
+  </div>
+  <nav class="anav-m" aria-label="App"><a href="/agentic" class="plate plate-ag"><i class="spark" aria-hidden="true"></i>Agentic</a><a href="/forum" class="plate plate-fo"><i class="spark" aria-hidden="true"></i>Forum</a><a href="/app">Pools</a><a href="/terminal">Terminal</a><a href="/create">Create</a><a href="/portfolio">Portfolio</a><a href="/pnl">PnL cards</a><a href="/pro">PRO guide</a><a href="/docs" aria-current="page">Docs</a><a href="/mcp">MCP</a><a href="/verify">Verification</a></nav>
+</header>
+<main class="app-main wrap">
+  <div class="doc">
+    <nav class="doc-nav" aria-label="On this page">
+      <a href="#bins">Bins and prices</a><a href="#shapes">Liquidity shapes</a><a href="#fees">Fees</a><a href="#positions">Positions</a><a href="#create">Creating a pool</a><a href="#stocks">Stock tokens</a><a href="#contracts">Contracts</a><a href="#lb">Built on Liquidity Book</a><a href="#risks">Risks</a>
+    </nav>
+    <article class="prose">
+      <h1>How Palantius works</h1>
+      <p class="lead">Palantius is a dynamic liquidity market maker (DLMM) on Robinhood Chain. Every pool splits its price range into bins; you choose where your liquidity sits, and swaps pay fees that rise with volatility.</p>
+
+      <h2 id="bins">Bins and prices</h2>
+      <p>A pool holds two tokens: the base token X and the quote token Y. Its prices are a ladder of bins, each one step above the last. The step is the pool's <b>bin step</b>, in basis points: at bin step 10, each bin's price is 0.10% above the one below.</p>
+      <p>The price of bin <code>id</code> is <code>(1 + binStep / 10,000) ^ (id - 2^23)</code>, adjusted for the two tokens' decimals. Exactly one bin is <b>active</b>: it holds both tokens and sets the pool's price. Bins below it hold only token Y; bins above it hold only token X.</p>
+      <p>A swap trades at the active bin's fixed price until that bin runs out of the token being bought, then moves to the next bin. So a trade that fits inside one bin has <b>no slippage</b>; a bigger one walks through as many bins as it needs.</p>
+
+      <h2 id="shapes">Liquidity shapes</h2>
+      <p>When you add liquidity you pick a range of bins around the price and a shape. Your two tokens are spread over the range in one transaction: token Y into the bins below the price, token X into the bins above, and both into the active bin.</p>
+      <table><thead><tr><th>Shape</th><th>Spread</th><th>Suits</th></tr></thead><tbody>
+        <tr><td>Spot</td><td>The same in every bin</td><td>Most pairs, a steady share of fees wherever the price goes</td></tr>
+        <tr><td>Curve</td><td>Most near the price, tapering to the edges</td><td>Calm or pegged pairs, the most fees while the price stays close</td></tr>
+        <tr><td>Bid-Ask</td><td>Most at the edges, least at the price</td><td>Volatile pairs, catching large moves in either direction</td></tr>
+      </tbody></table>
+      <p>The shape follows the price if it moves a few bins before your transaction lands (up to 5 bins); further than that and the deposit is refused, so nothing lands far from where you meant.</p>
+      <p>For a tour of the pool page, where you pick the shape and range and see your bins before you sign, read the <a href="/pro">DLMM PRO guide</a>.</p>
+
+      <h2 id="fees">Fees</h2>
+      <p>Every swap pays a fee made of two parts:</p>
+      <ul>
+        <li><b>Base fee</b>, fixed by the pool's bin step (the table below).</li>
+        <li><b>Variable fee</b>, which grows when swaps cross many bins in a short time and decays back to zero as the market calms. It pays liquidity providers more exactly when holding liquidity is riskiest.</li>
+      </ul>
+      <p>95% of each fee goes to the liquidity in the bins the swap crosses, shared by each provider's part of each bin. 5% goes to the protocol. A swap's total fee is capped at 10%.</p>
+      <table id="fee-table"><thead><tr><th>Bin step</th><th>Price step</th><th>Base fee</th></tr></thead><tbody></tbody></table>
+
+      <h2 id="positions">Positions</h2>
+      <p>Your share of each bin is a token your wallet holds, one balance per bin. Nothing is staked or locked: withdraw some or all of it whenever you like, and fees are paid out with your withdrawal (they accrue inside the bins).</p>
+      <p>While the price is inside your range you earn fees. When the price leaves your range, your liquidity sits entirely in one token and earns nothing until the price comes back, or until you move it.</p>
+
+      <h2 id="create">Creating a pool</h2>
+      <p>Anyone can open a pool for any Robinhood Chain token from <a href="/create">Create a pool</a>: choose the token, a quote asset (USDG or ETH), a bin step and a starting price. There is one pool per token, quote asset and bin step. Creating a pool adds no liquidity; add the first liquidity from the pool's page.</p>
+      <p>Before you create, the page compares your opening price with the price of the same pair on Robinhood Chain: a Palantius pool of it at another bin step when one has liquidity, otherwise the token's deepest Uniswap v3 pool, against USDG or ETH. It warns from a 2% gap, and from 10% it asks you to confirm, because traders take the first liquidity at that gap and the pool cannot be created again at that bin step. Where no price is found, check one yourself.</p>
+      <p>ETH is held as WETH inside pools. The app wraps and unwraps it for you, so your wallet spends and receives plain ETH.</p>
+
+      <h2 id="stocks">Stock tokens</h2>
+      <p>The stock tokens on Robinhood Chain are issued by Robinhood, not by Palantius; each carries its share's ticker (NVDA, TSLA, SPY and so on). Robinhood's terms apply to holding and redeeming them. Tokenized shares can trade while their underlying market is closed, and their price can jump when it reopens; a pool's bins absorb that jump.</p>
+
+      <h2 id="contracts">Network and contracts</h2>
+      <table id="net-table"><tbody>
+        <tr><td>Network</td><td>Robinhood Chain, chain id 4663</td></tr>
+        <tr><td>Gas</td><td>ETH</td></tr>
+        <tr><td>Public RPC</td><td class="m">https://rpc.mainnet.chain.robinhood.com</td></tr>
+        <tr><td>Explorer</td><td class="m"><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">robinhoodchain.blockscout.com</a></td></tr>
+        <tr><td>Quote assets</td><td>USDG (Global Dollar) and ETH (held as WETH)</td></tr>
+      </tbody></table>
+      <p id="ct-note">The contract addresses are posted here at launch. Anything announced elsewhere first is not Palantius.</p>
+      <table id="ct-table" hidden><thead><tr><th>Contract</th><th>Address on Robinhood Chain (4663)</th></tr></thead><tbody></tbody></table>
+
+      <h2 id="lb">Built on Liquidity Book</h2>
+      <p>Palantius's contracts are a fork of <a href="https://github.com/lfj-gg/joe-v2" target="_blank" rel="noopener">Liquidity Book v2.2</a> by LFJ, used under its MIT license. The pool, router, quoter and factory logic is Liquidity Book's. Palantius's changes: a 5% protocol share on every preset, every bin step open to anyone, two added bin steps (80 and 125), the name of the bin token, and a read-only lens contract the app uses to read pools, bins and positions in one call.</p>
+
+      <h2 id="risks">Risks</h2>
+      <ul>
+        <li><b>Smart contracts.</b> Liquidity Book's code has been audited for LFJ; Palantius's own changes and lens have not been audited separately. Use amounts you can afford to lose.</li>
+        <li><b>Price moves.</b> As the price crosses your bins, your liquidity converts from one token to the other. You can end up holding more of the token that fell.</li>
+        <li><b>Out of range.</b> A position outside the price earns nothing.</li>
+        <li><b>Stock tokens.</b> Their value depends on their issuer and on markets that close, open and gap.</li>
+        <li><b>No advice.</b> Nothing here is financial advice. Palantius is software; you control your own wallet and transactions.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+<footer class="afoot">
+  <div class="wrap afoot-in">
+    <div class="l"><img src="/brand/sun-96.webp" alt="" width="20" height="20"><b>Palantius</b><span class="mono dim">The DLMM for Robinhood Chain</span></div>
+    <div class="ca ca-foot"><span class="ca-l">CA</span><code class="ca-a">0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92</code><button class="ca-c" type="button" data-ca="0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" aria-label="Copy the PALANTIUS contract address">Copy</button><a class="ca-b" href="https://ponsfamily.com/launchpad/0x5c72b742ac5fa0bcda1ccffa13e7741cf22e9b92" target="_blank" rel="noopener" aria-label="Buy PALANTIUS on Pons, opens in a new tab">Buy</a></div>
+    <nav aria-label="Footer">
+      <a class="chain-plate sm" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" aria-label="Built for Robinhood Chain, opens its explorer"><span class="ep-well"><img src="/img/logos/robinhood-chain.svg" alt="" width="16" height="16"></span><span class="ep-name">Robinhood Chain</span></a>
+      <a href="/docs">Docs</a>
+      <a href="/verify">Verification</a>
+      <a href="/mcp">MCP</a>
+      <a href="/agentic">Agentic</a>
+      <a href="/forum">Forum</a>
+      <a data-x>X</a>
+      <a data-gh>GitHub</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <span class="mono dim">&copy; 2026 Palantius</span>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/js/docs.js"></script>
+</body>
+</html>
